@@ -269,3 +269,53 @@ void lire_fichier (FILE *f, pArbre *a, char *nom_fichier){
 }
 fclose(f);
 }
+
+void menu(pArbre racine){
+    int choix = 0;
+    int annee = 0;
+    int id = 0;
+
+    printf("============================\n");
+    printf("RECHERCHE D'UN ACCIDENT\n");
+    printf("============================\n");
+
+    do{
+        do{
+            printf("\nAnnee de l'accident (2005-2024) : ");
+            while (scanf("%d", &annee) != 1){
+                vider_buffer();
+                printf("Entree invalide ");
+            }
+            if (annee < 2005 || annee > 2024){
+                printf("L'annee doit etre entre 2005 et 2024.\n");
+            }
+        } while (annee < 2005 || annee > 2024);
+        do{
+            printf("Identifiant de l'accident : ");
+            while (scanf("%d", &id) != 1){
+                vider_buffer();
+                printf("Entree invalide");
+            }
+            if (id < 0 || id > 99999999){
+                printf("L'identifiant doit etre entre 0 et 99999999.\n");
+            }
+        } while (id < 0 || id > 99999999);
+        pArbre trouve = rechercher_accident(racine, calculer_cle(annee, id));
+        if (trouve == NULL){
+            printf("\nAucun accident ne correspond a cette recherche.\n");
+        }
+        else{
+            afficher_accident(trouve);
+        }
+        do{
+            printf("\n-1 Rechercher un autre accident\n -2 Quitter\nChoix : ");
+            while (scanf("%d", &choix) != 1){
+                vider_buffer();
+                printf("Entree invalide");
+            }
+            if (choix < 1 || choix > 2){
+                printf("Le choix doit etre 1 ou 2.\n");
+            }
+        } while (choix < 1 || choix > 2);
+    } while (choix == 1);
+}
