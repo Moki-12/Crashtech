@@ -298,7 +298,6 @@ void menu(list_age *l) {
         exit(10);
     }
     int choix = 0;
-    int ok = 0;
     int filtre_genre = 0;
     int filtre_type = 0;
 
@@ -308,44 +307,44 @@ void menu(list_age *l) {
 
     do {
         do {
-            printf("Choisissez la vue :\n -1 Vue par genre (Hommes / Femmes)\n -2 Vue par type (Conducteurs / Passagers / Pietons)\nChoix : ");
-            if (scanf("%d", &ok) != 1 || (ok != 1 && ok != 2)) {
-                viderBuffer();
-                printf("Erreur : entrez 1 ou 2.\n");
-                ok = 0;
-            }
-        } while (ok != 1 && ok != 2);
-
-        do {
             printf("Choisissez le genre de la personne :\n -0 Tous\n -1 Homme\n -2 Femme\n -3 Non genre\nChoix : ");
-            if (scanf("%d", &filtre_genre) != 1 || filtre_genre < 0 || filtre_genre > 3) {
+            while (scanf("%d", &filtre_genre) != 1) {
                 viderBuffer();
+                printf("Entree invalide : ");
+            }
+            if (filtre_genre < 0 || filtre_genre > 3) {
                 printf("Erreur : entrez un chiffre entre 0 et 3.\n");
-                filtre_genre = -1;
             }
         } while (filtre_genre < 0 || filtre_genre > 3);
 
         do {
             printf("Choisissez le type de personne :\n -0 Tous\n -1 Conducteur\n -2 Passager\n -3 Pieton\nChoix : ");
-            if (scanf("%d", &filtre_type) != 1 || filtre_type < 0 || filtre_type > 3) {
+            while (scanf("%d", &filtre_type) != 1) {
                 viderBuffer();
+                printf("Entree invalide : ");
+            }
+            if (filtre_type < 0 || filtre_type > 3) {
                 printf("Erreur : entrez un chiffre entre 0 et 3.\n");
-                filtre_type = -1;
             }
         } while (filtre_type < 0 || filtre_type > 3);
 
-        if (ok == 1) {
-            affichage_genre(l, filtre_type, filtre_genre);
-        } else {
+        if (filtre_type == 0) {
             affichage_type(l, filtre_type, filtre_genre);
+        } else {
+            affichage_genre(l, filtre_type, filtre_genre);
         }
 
-        printf("Souhaitez-vous consulter d'autres statistiques ?\n -1 Oui\n -2 Non (quitter)\nChoix : ");
-        if (scanf("%d", &choix) != 1) {
-            viderBuffer();
-            choix = 2;
-        }
-    } while(choix == 1);
+        do {
+            printf("Souhaitez-vous consulter d'autres statistiques ?\n -1 Oui\n -2 Non (quitter)\nChoix : ");
+            while (scanf("%d", &choix) != 1) {
+                viderBuffer();
+                printf("Entree invalide. Choix (1 ou 2) : ");
+            }
+            if (choix != 1 && choix != 2) {
+                printf("Erreur : entrez 1 ou 2.\n");
+            }
+        } while (choix != 1 && choix != 2);
+    } while (choix == 1);
 }
 
 int main(int argc, char **argv) {
