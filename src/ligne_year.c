@@ -1,4 +1,4 @@
-void traiter_ligne_year (FILE *f, ligne_fichier *l, year_data *tab){
+void traiter_ligne_year (ligne_fichier *l, year_data *tab){
 if (f == NULL || l == NULL){
 exit;
 }
