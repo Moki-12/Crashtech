@@ -2,7 +2,7 @@ void traiter_ligne_year (FILE *f, ligne_fichier *l, year_data *tab){
 if (f == NULL || l == NULL){
 exit;
 }
-int age = l->year - l->naissance;
+int age = l->année - l->naissance;
 int i = trouver_indice(tab, age);
 if (i == -1){
 continue;
