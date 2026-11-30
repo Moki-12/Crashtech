@@ -1,6 +1,6 @@
 void traiter_ligne_crash (ligne_fichier *l, pArbre *a){
   if (a == NULL || l == NULL){
-exit;
+return;
   }
 int age = l->année - l->naissance;
 int c = collée_chaine (l->année, l->collision_id);
