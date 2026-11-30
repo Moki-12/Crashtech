@@ -3,6 +3,8 @@ int main (int argc, int **argv){
 char nom_fichier [50];
 Ligne_fichier *l;
 FILE *f = fopen (nom_fichier, "r");
+char entete[50];
+  fgets(f, 199, entete);
 if ((lire_ligne_fichier(f, l)) == 1){
 if ((strcmp (mode, "YEAR_DATA")) == 0){
 
