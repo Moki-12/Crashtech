@@ -5,13 +5,13 @@ return;
 int age = l->année - l->naissance;
 int i = trouver_indice(tab, age);
 if (i == -1){
-continue;
+return;
 }
-else if (tab[i]->accidents < l->collision_id){
-tab[i}->accidents = l->collision_id);
+else if (tab[i].accidents < l->collision_id){
+tab[i].accidents = l->collision_id);
 }
 if (l->severity >= 1 && l->severity <=4){
-tab[i]->severite[l->severity-1]++;
+tab[i].severite[l->severity-1]++;
 }
 }
 
