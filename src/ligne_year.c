@@ -1,5 +1,5 @@
 void traiter_ligne_year (ligne_fichier *l, year_data *tab){
-if (f == NULL || l == NULL){
+if (tab == NULL || l == NULL){
 exit;
 }
 int age = l->année - l->naissance;
