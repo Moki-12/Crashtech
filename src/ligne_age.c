@@ -1,6 +1,6 @@
 void traiter_ligne_age (ligne_fichier *l_f, list_age, *l_a){
 if (l_f == NULL){
-exit;
+return;
 }
 int age = l_f->année - l_f->naissance;
 if (age >= 0 && l_f->user_type >= 1 && l_f->user_type <= 3 && l_f->genre >= 1 && l_f->genre <= 3){
