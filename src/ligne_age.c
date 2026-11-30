@@ -1,5 +1,5 @@
-void traiter_ligne_age (FILE *f, ligne_fichier *l){
-if (f == NULL || l == NULL){
+void traiter_ligne_age (ligne_fichier *l){
+if (l == NULL){
 exit;
 }
 int age = l->année - l->naissance;
