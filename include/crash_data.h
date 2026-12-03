@@ -1,4 +1,4 @@
-#ifndef CHRASH_DATA_H
+#ifndef CRASH_DATA_H
 #define CRASH_DATA_H
 
 typedef struct liste2 {
@@ -24,5 +24,14 @@ typedef struct chainon {
 } Noeud;
 
 typedef Noeud *pArbre;
+
+
+int calculer_cle(int annee, int collision_id);
+pArbre rechercher_accident(pArbre a, long long cle);
+int charger_crash_data(char *nom_fichier, pArbre *racine);
+void afficher_accident(pArbre a);
+void menu_crash(pArbre racine);
+void liberer_arbre(pArbre a);
+
 
 #endif
