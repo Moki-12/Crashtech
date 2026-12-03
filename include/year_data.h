@@ -2,9 +2,13 @@
 #define YEAR_DATA_H
 
 typedef struct {
-    int année;
+    int annee;
     int accidents;
-    int severite[4];
+    int severite[4]; 
 } year_data;
+
+void init_tableau_annees(year_data *tab);
+int charger_year_data(const char *nom_fichier, year_data *tab);
+void menu_year_data(year_data *tab);
 
 #endif
