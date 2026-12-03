@@ -6,7 +6,6 @@
 - [Introduction](#introduction)
 - [Fonctionnalités](#fonctionnalités)
 - [Guide d'installation](#guide-dinstallation)
-- [Utilisation](#utilisation)
 - [Structure du Projet](#structure-du-projet)
 - [Auteurs](#auteurs)
 
@@ -38,7 +37,7 @@ L'utilisateur donne une année et un identifiant d'accident. Le programme affich
 
 ```bash
 # Clonez le dépôt
-git clone https://github.com/Moki-12/Crashtech.git
+git clone https://github.com/Moki-12/Crashtech
 
 # Accédez au répertoire
 cd Crashtech
@@ -50,15 +49,6 @@ make
 ./crashTech <MODE> <fichier.csv>
 ```
 
-## Utilisation
-
-Le fichier de données doit être indiqué en deuxième argument.
-
-```bash
-./crashTech YEAR_DATA data.csv
-./crashTech AGE_DATA data.csv
-./crashTech CRASH_DATA data.csv
-```
 
 ## Structure du Projet
 
@@ -82,7 +72,7 @@ Le fichier de données doit être indiqué en deuxième argument.
 ## Auteurs
 
 ```markdown
-- Raphaël Yoyote
+- Raphaël Yoyotte
 - Marine Pace
 - Saghina Robert
 ```
