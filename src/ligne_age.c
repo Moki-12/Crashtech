@@ -3,7 +3,7 @@ if (l_f == NULL){
 return;
 }
 int age = l_f->année - l_f->naissance;
-if (age >= 0 && l_f->user_type >= 1 && l_f->user_type <= 3 && l_f->genre >= 1 && l_f->genre <= 3){
+if (age >= 0 && age <= 110 && l_f->user_type >= 1 && l_f->user_type <= 3 && l_f->genre >= 1 && l_f->genre <= 3){
 age_data *a = verif_exist (l_a, age);
 remplir_chainon (a, l_f->genre, l_f->user_type);
 }
