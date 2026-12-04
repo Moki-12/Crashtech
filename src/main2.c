@@ -6,6 +6,10 @@ ligne_fichier *l = malloc(sizeof(liste_fichier));
   list_age *list_age = malloc(sizeof(list_age));
   pArbre racine = malloc(sizeof(Arbre));
 FILE *f = fopen (nom_fichier, "r");
+  if ( f == NULL){
+    printf("Erreur, le fichier n'existe pas");
+    return 0;
+  }
 char entete[200];
   fgets(entete, 199, f);
 while ((lire_ligne_fichier(f, l)) == 1){
