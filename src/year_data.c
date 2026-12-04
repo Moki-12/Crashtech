@@ -7,14 +7,14 @@ typedef struct {
     int accidents;
     int severite[4];
 } year_data;
-
+//robustesse
 void viderBuffer() {
     int c = 0;
     while (c != '\n' && c != EOF) {
         c = getchar();
     }
 }
-
+//initialiser le tableau à vide
 void initTab (year_data *tab){
     for (int i=0; i<20; i++){
         tab[i].annee = 2005 + i;
@@ -24,7 +24,7 @@ void initTab (year_data *tab){
         }
     }
 }
-
+//cherche la case dans le tableau correspondant à l'année
 int trouver_indice (year_data *tab, int année){
     if (tab == NULL){
         return -1;
@@ -37,7 +37,7 @@ int trouver_indice (year_data *tab, int année){
     return -1;
 }
 
-
+//lit le fichier et rempli le tableau en fonction des informations
 void lire_fichier_année_accidents(FILE *f, year_data *tab, char *nom_fichier){
 
     if (nom_fichier == NULL || tab == NULL){
