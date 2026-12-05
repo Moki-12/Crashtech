@@ -16,9 +16,9 @@ int naissance;
 int purpose;
 }ligne_ficher;
 
-lire_ligne_fichier (FILE *f, ligne_fichier *ligne_fichier);
-traiter_ligne_year (ligne_fichier *l, year_data *tab);
-traiter_ligne_crash (ligne_fichier *l, pArbre a);
-traiter_ligne_age (ligne_fichier *l_f, list_age, *l_a);
+void lire_ligne_fichier (FILE *f, ligne_fichier *ligne_fichier);
+void traiter_ligne_year (ligne_fichier *l, year_data *tab);
+void traiter_ligne_crash (ligne_fichier *l, pArbre a);
+void traiter_ligne_age (ligne_fichier *l_f, list_age, *l_a);
 
 #endif
