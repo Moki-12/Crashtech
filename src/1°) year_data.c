@@ -1,12 +1,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+//#include "year_data.h"
 
 typedef struct {
     int annee;
     int accidents;
     int severite[4];
 } year_data;
+
 //robustesse
 void viderBuffer() {
     int c = 0;
