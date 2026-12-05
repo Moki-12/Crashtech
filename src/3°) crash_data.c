@@ -238,7 +238,7 @@ Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre,
     return nv_victime;
 }
 
-void lire_fichier (FILE *f, pArbre *a, char *nom_fichier){
+/*void lire_fichier (FILE *f, pArbre *a, char *nom_fichier){
     if (f == NULL || nom_fichier == NULL){
         exit (1);
     }
@@ -279,7 +279,7 @@ void lire_fichier (FILE *f, pArbre *a, char *nom_fichier){
         }
         ajouter_victime(&existe_vehicule, type, genre, age, gravite);
     }
-}
+}*/
 
 void vider_buffer() {
     int c = 0;
