@@ -3,6 +3,17 @@
 #include <string.h>
 //#include "year_data.h"
 
+#define RESET "\033[0m"
+#define BLEU "\033[94m"
+#define ROSE "\033[95m"
+#define GRIS "\033[90m"
+#define BLANC "\033[97m"
+#define JAUNE "\033[93m"
+#define VERT "\033[92m"
+#define ROUGE "\033[91m"
+#define ORANGE "\033[38;5;208m"
+#define CYAN "\033[96m"
+
 typedef struct {
     int annee;
     int accidents;
@@ -98,6 +109,7 @@ int trouver_indice (year_data *tab, int année){
 }*/
 
 
+
 void affichage (year_data *tab, int annee){
     if (tab == NULL){
         exit(4);
@@ -107,14 +119,16 @@ void affichage (year_data *tab, int annee){
         printf("L'année est hors de portée.\n");
         exit(5);
     }
-    printf("-----En %d-----\n", annee);
-    printf("Nombre d'accident : %d\n", tab[p].accidents);
-    printf("indemnes          : %d\n", tab[p].severite[0]);
-    printf("tués              : %d\n", tab[p].severite[1]);
-    printf("Blésés graves     : %d\n", tab[p].severite[2]);
-    printf("Blésés légés      : %d\n", tab[p].severite[3]);
-}
+    printf("\n%sAnnée %d%s\n\n", ROUGE, annee, RESET);
+    printf("%s▶%s %-20s %10d\n", CYAN, RESET, "Nombre d'accidents", tab[p].accidents);
+    printf("%s●%s %-20s %10d\n", ROUGE, RESET, "Tués", tab[p].severite[1]);
+    printf("%s●%s %-20s %10d\n", ORANGE, RESET, "Blessés graves", tab[p].severite[2]);
+    printf("%s●%s %-20s %10d\n", JAUNE, RESET, "Blessés légers", tab[p].severite[3]);
+    printf("%s●%s %-20s %10d\n", VERT, RESET, "Indemnes", tab[p].severite[0]);
 
+    int total = tab[p].severite[0] + tab[p].severite[1] + tab[p].severite[2] + tab[p].severite[3];
+    printf("\n%-20s %10d\n", "Total des victimes", total);
+}
 
 void menu(year_data *tab){
     if(tab == NULL){
@@ -122,28 +136,61 @@ void menu(year_data *tab){
     }
     int annee;
     int choix;
-    printf("============================\n");
-    printf("STATISTIQUES PAR ANNEE\n"),
-    printf("============================\n");
+
+    printf("%s─────────────────────────────────────────────────%s\n", BLEU, RESET);
+    printf("%s|                                                |%s\n", BLEU, RESET);
+    printf("%s|            %sBIENVENUE SUR CRASH TECH%s            |%s\n", BLEU, BLANC, RESET, RESET);
+    printf("%s|                                                |%s\n", BLEU, RESET);
+    printf("%s─────────────────────────────────────────────────%s\n", BLEU, RESET);
+
+    printf("\n%sMode : %sYEAR_DATA%s - statistiques par année\n", GRIS, BLANC, RESET);
+
     do{
-        printf("Quelle année souhaitez-vous consulter ?\n");
+        do{
+            printf("\n%sQuelle année souhaitez-vous consulter ?%s (2005-2024)\n", BLANC, RESET);
+            printf("%sVotre choix%s : ", VERT, RESET);
             if (scanf("%d", &annee) != 1){
                 viderBuffer();
-            }
-            else if(annee >= 2005 && annee <= 2024 ){
-                affichage(tab, annee);
+                printf("Entrée invalide.\n");
+                annee = 0;
             }
             else{
-                printf("l'année n'est pas valide");
+                printf("%s", RESET);
+                viderBuffer();
             }
-        printf("Souhaitez-vous consulter une autre année ?\n-1 Oui \n-0 Non (quitter))\nChoix: ");
-        if(scanf ("%d", &choix) != 1){
-            printf("Erreur\n");
-            viderBuffer();
-        }
-    }while(choix == 1);
 
+            if (annee < 2005 || annee > 2024){
+                printf("L'année doit être comprise entre 2005 et 2024.\n");
+            }
+        }while(annee < 2005 || annee > 2024);
+
+        affichage(tab, annee);
+
+        do{
+            printf("\nSouhaitez-vous consulter une autre année ?\n");
+            printf("  %s1%s - Oui\n", JAUNE, RESET);
+            printf("  %s0%s - Non (quitter)\n", JAUNE, RESET);
+            printf("%sVotre choix%s : ", VERT, RESET);
+            printf("%s", BLANC);
+            if (scanf("%d", &choix) != 1){
+                printf("%s", RESET);
+                viderBuffer();
+                choix = -1;
+                printf("Erreur : entrez 1 ou 0.\n");
+            }
+            else{
+                printf("%s", RESET);
+                viderBuffer();
+            }
+
+            if (choix != 1 && choix != 0){
+                printf("Erreur : entrez 1 ou 0.\n");
+            }
+        }while(choix != 1 && choix != 0);
+
+    }while(choix == 1);
 }
+
 
 
 int main (int arc, char **argv){
