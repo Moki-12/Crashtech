@@ -1,5 +1,8 @@
 #ifndef YEAR_DATA_H
 #define YEAR_DATA_H
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 typedef struct {
     int annee;
