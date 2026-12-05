@@ -1,3 +1,6 @@
+#ifndef LIRE_FICHIER_H
+#define LIRE_FICHIER_H
+
 typedef struct {
 int année;
 int collision_id;
