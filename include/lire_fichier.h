@@ -12,3 +12,5 @@ int genre;
 int naissance;
 int purpose;
 }ligne_ficher;
+
+lire_ligne_fichier (f, ligne_fichier);
