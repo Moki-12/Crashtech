@@ -119,7 +119,7 @@ void libere_liste(list_age *l) {  // Libère les maillons créés dynamiquement.
 
 
 
-void lire_ficher(FILE *f, age_data *a_d,
+/*void lire_ficher(FILE *f, age_data *a_d,
                  char *nom_fichier, list_age *l) {
 
     if (nom_fichier == NULL || l == NULL) {
@@ -157,7 +157,7 @@ void lire_ficher(FILE *f, age_data *a_d,
         }
     }
     fclose(f);
-}
+}*/
 
 
 float calcul_pct(int valeur, int total) { // Convertit un effectif en pourcentage par rapport au total choisi.
