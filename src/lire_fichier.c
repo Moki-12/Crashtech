@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "lire_fichier.h"
+
 int lire_ligne_fichier (FILE *f, ligne_fichier *l){
   if (f == NULL || l == NULL){
 return 0;
