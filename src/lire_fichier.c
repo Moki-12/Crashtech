@@ -1,5 +1,9 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "lire_fichier.h"
 int lire_ligne_fichier (FILE *f, ligne_fichier *l){
-  if (f == NULL || l == NULL={
+  if (f == NULL || l == NULL){
 return 0;
   }
 if ((fscanf (f, "%d;%d;%d;%d;%d;%d;%d;%d;%d", 
@@ -11,6 +15,6 @@ if ((fscanf (f, "%d;%d;%d;%d;%d;%d;%d;%d;%d",
   &l->severity,
   &l->genre,
   &l->naissance,
-  &l->purpose,)) == 9) return 1;
+  &l->purpose)) == 9) return 1;
 else return 0;
 }
