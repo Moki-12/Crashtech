@@ -1,3 +1,9 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "lire_fichier.h"
+#include "year_data.h"
+
 void traiter_ligne_year (ligne_fichier *l, year_data *tab){
 if (tab == NULL || l == NULL){
 return;
