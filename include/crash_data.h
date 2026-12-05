@@ -1,8 +1,5 @@
 #ifndef CRASH_DATA_H
 #define CRASH_DATA_H
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 typedef struct liste2 {
     int type;
