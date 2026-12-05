@@ -246,7 +246,6 @@ char *nom_genre(int s) {
     switch (s) {
         case 1: return "Hommes";
         case 2: return "Femmes";
-        case 3: return "Sans genre";
         default: return "Tous les genres";
     }
 }
@@ -333,21 +332,20 @@ void affichage(list_age *l, int filtre_type, int filtre_genre) {
 
         printf(" | %s%3d ans%s | ", JAUNE, courant->age, RESET);
 
-        if (filtre_genre == 0 || filtre_genre == 2) {
+     if (filtre_genre == 0 || filtre_genre == 2) {
             printf("%s", ROSE);
             for (int i = 0; i < bloc_f; i++) {
                 printf("#");
             }
             printf("%s", RESET);
-        }
 
-        // On complète la partie droite avec des espaces pour que la colonne des femmes conserve une largeur fixe.
-        for (int i = bloc_f; i < LARGEUR_BARRE_GENRE; i++) {
-             printf(" ");
-    }
-    }
-    // Si les femmes ne sont pas sélectionnées, on réserve leur emplacement dans l'affichage.
-    else {
+            // On complète la partie droite avec des espaces pour conserver une largeur fixe.
+            for (int i = bloc_f; i < LARGEUR_BARRE_GENRE; i++) {
+                printf(" ");
+            }
+        }
+        else {
+            // Si les femmes ne sont pas sélectionnées, on réserve leur emplacement.
             for (int i = 0; i < LARGEUR_BARRE_GENRE; i++) {
                 printf(" ");
             }
@@ -400,10 +398,11 @@ void menu(list_age *l) {
 
     printf("%s─────────────────────────────────────────────────%s\n", BLEU, RESET);
     printf("%s|                                                |%s\n", BLEU, RESET);
-    printf("%s|            BIENVENUE SUR CRASH TECH            |%s\n", BLEU, RESET);
+    printf("%s|%s            %sBIENVENUE SUR CRASH TECH%s            %s|%s\n", BLEU,RESET,BLANC,RESET,BLEU,RESET);
     printf("%s|                                                |%s\n", BLEU, RESET);
     printf("%s─────────────────────────────────────────────────%s\n", BLEU, RESET);
-    printf("  %sMode selectionne%s : AGE_DATA - statistiques par age\n", GRIS, RESET);
+    printf("%sMode selectionne%s : AGE_DATA - statistiques par age\n", GRIS, RESET);
+
 
     do {
         do {
