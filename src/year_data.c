@@ -38,7 +38,7 @@ int trouver_indice (year_data *tab, int année){
 }
 
 //lit le fichier et rempli le tableau en fonction des informations
-void lire_fichier_année_accidents(FILE *f, year_data *tab, char *nom_fichier){
+/*void lire_fichier_année_accidents(FILE *f, year_data *tab, char *nom_fichier){
 
     if (nom_fichier == NULL || tab == NULL){
         exit(2);
@@ -93,7 +93,7 @@ void lire_fichier_année_accidents(FILE *f, year_data *tab, char *nom_fichier){
     }
 
     fclose(f);
-}
+}*/
 
 
 void affichage (year_data *tab, int annee){
