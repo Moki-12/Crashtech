@@ -1,3 +1,9 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "lire_fichier.h"
+#include "age_data.h"
+
 void traiter_ligne_age (ligne_fichier *l_f, list_age, *l_a){
 if (l_f == NULL){
 return;
