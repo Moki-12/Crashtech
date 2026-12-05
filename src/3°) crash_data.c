@@ -1,7 +1,20 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 //#include "crash_data.h"
+
+
+#define RESET "\033[0m"
+#define BLEU "\033[94m"
+#define ROSE "\033[95m"
+#define GRIS "\033[90m"
+#define BLANC "\033[97m"
+#define JAUNE "\033[93m"
+#define VERT "\033[92m"
+#define ROUGE "\033[91m"
+#define ORANGE "\033[38;5;208m"
+#define CYAN "\033[96m"
 
 typedef struct liste2 {     
     int type;
@@ -28,9 +41,19 @@ typedef struct chainon {
 
 typedef Noeud *pArbre;
 
-// Fonctions utilitaires min/max pour l'AVL
-int max_val(int a, int b) { return (a > b) ? a : b; }
-int min_val(int a, int b) { return (a < b) ? a : b; }
+int max_val(int a, int b) {
+    if (a > b){
+        return a;
+    }
+    return b;
+}
+
+int min_val(int a, int b) { 
+    if (a<b){
+        return a;
+    }
+    return b;
+ }
 
 pArbre creerNoeud (int c){
     pArbre nouveau = malloc(sizeof(Noeud));
@@ -213,6 +236,10 @@ Liste_vehicules *ajouter_vehicule(pArbre *accident, int purpose, int v_id){
         return NULL;
     }
     Liste_vehicules *nv_vehicule = creationl_ve(purpose, v_id);
+    if (nv_vehicule == NULL){
+        return NULL;
+    }
+
     if ((*accident)->l_ve == NULL){
         (*accident)->l_ve = nv_vehicule;
     }
@@ -228,6 +255,10 @@ Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre,
         return NULL;
     }
     Liste_victimes *nv_victime = creationl_vi(type, genre, age, gravite);
+    if (nv_victime == NULL){
+        return NULL;
+    }
+
     if ((*vehicule)->l_vi == NULL){
         (*vehicule)->l_vi = nv_victime;
     }
@@ -237,6 +268,7 @@ Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre,
     }
     return nv_victime;
 }
+
 
 /*void lire_fichier (FILE *f, pArbre *a, char *nom_fichier){
     if (f == NULL || nom_fichier == NULL){
@@ -300,89 +332,226 @@ pArbre rechercher_accident(pArbre a, int c) {
     }
 }
 
-void afficher_accident(pArbre a) {
-    if (a == NULL) return;
 
-    printf("\n========================================\n");
-    printf(" DETAILS DE L'ACCIDENT (Cle : %d)\n", a->clé);
-    printf("========================================\n");
+const char *nom_type(int type) {
+    switch (type) {
+        case 1: return "Conducteur";
+        case 2: return "Passager";
+        case 3: return "Pieton";
+        default: return "Autre";
+    }
+}
+
+const char *nom_genre(int genre) {
+    switch (genre) {
+        case 1: return "Homme";
+        case 2: return "Femme";
+        default: return "Inconnu";
+    }
+}
+
+const char *nom_purpose(int purpose) {
+    switch (purpose) {
+        case -1:
+        case 0: return "Non renseigne";
+        case 1: return "Domicile-travail";
+        case 2: return "Domicile-ecole";
+        case 3: return "Courses";
+        case 4: return "Deplacement professionnel";
+        case 5: return "Loisirs";
+        case 6: return "Autres";
+        default: return "Autres";
+    }
+}
+
+//Remplacement de l'ancien affichage numérique par un affichage détaillé et coloré de l'accident
+void afficher_accident(pArbre a, int annee, int id) {
+    if (a == NULL){
+        return;
+    }
+
+    int nb_vehicules = 0;
+    int nb_victimes = 0;
+
+    int nb_tues = 0;
+    int nb_graves = 0;
+    int nb_legers = 0;
+    int nb_indemnes = 0;
 
     Liste_vehicules *v_courant = a->l_ve;
-    int num_v = 1;
-    while (v_courant != NULL) {
-        printf("\n  [Vehicule %d]\n", num_v++);
-        printf("   - ID Vehicule : %d\n", v_courant->vehicule_id);
-        printf("   - Type de trajet (purpose) : %d\n", v_courant->purpose);
-        
+
+    // Calcul du nombre de véhicules, de victimes et des différentes gravités
+    while (v_courant != NULL){
+        nb_vehicules++;
+
         Liste_victimes *vi_courant = v_courant->l_vi;
-        if (vi_courant == NULL) {
-            printf("     -> Aucune victime.\n");
-        } else {
-            printf("     -> Liste des victimes :\n");
-            int num_vi = 1;
-            while (vi_courant != NULL) {
-                printf("        %d. Type : %d | Genre : %d | Age : %d ans | Gravite : %d\n",
-                       num_vi++, vi_courant->type, vi_courant->genre, 
-                       vi_courant->age, vi_courant->gravite);
-                vi_courant = vi_courant->suivant;
+
+        while (vi_courant != NULL){
+            nb_victimes++;
+
+            if (vi_courant->gravite == 1){
+                nb_indemnes++;
             }
+            else if (vi_courant->gravite == 2){
+                nb_tues++;
+            }
+            else if (vi_courant->gravite == 3){
+                nb_graves++;
+            }
+            else if (vi_courant->gravite == 4){
+                nb_legers++;
+            }
+
+            vi_courant = vi_courant->suivant;
         }
         v_courant = v_courant->suivant;
     }
-    printf("----------------------------------------\n");
+
+    // En-tête de l'accident
+    printf("\n");
+    printf("%s──────────────────────────────%s\n", ROUGE, RESET);
+    printf("%s|%s %sACCIDENT %d . %08d%s %s|%s\n", ROUGE, RESET, BLANC, annee, id, RESET, ROUGE, RESET);
+    printf("%s──────────────────────────────%s\n", ROUGE, RESET);
+
+    printf("%s%d vehicules%s %s-%s %s%d victimes%s\n", GRIS, nb_vehicules, RESET, GRIS, RESET, GRIS, nb_victimes, RESET);
+
+    // Affichage des véhicules et de leurs victimes
+    v_courant = a->l_ve;
+    int num_v = 1;
+
+    while (v_courant != NULL){
+        printf("\n   %s▶%s %sVehicule %d%s   %sid %d%s   %s.%s   %s%s%s\n", CYAN, RESET, JAUNE, num_v++, RESET, GRIS, v_courant->vehicule_id, RESET, GRIS, RESET, BLANC, nom_purpose(v_courant->purpose), RESET);
+        Liste_victimes *vi_courant = v_courant->l_vi;
+        if (vi_courant == NULL){
+            printf("       Aucune victime.\n");
+        }
+        while (vi_courant != NULL){
+            printf("       - %-12s %-7s %3d ans   ", nom_type(vi_courant->type), nom_genre(vi_courant->genre), vi_courant->age);
+
+            if (vi_courant->gravite == 1){
+                printf("%s● Indemne%s\n", VERT, RESET);
+            }
+            else if (vi_courant->gravite == 2){
+                printf("%s● Tue%s\n", ROUGE, RESET);
+            }
+            else if (vi_courant->gravite == 3){
+                printf("%s● Blesse grave%s\n", ORANGE, RESET);
+            }
+            else if (vi_courant->gravite == 4){
+                printf("%s● Blesse leger%s\n", JAUNE, RESET);
+            }
+            else {
+                printf("%s● Gravite inconnue%s\n", GRIS, RESET);
+            }
+            vi_courant = vi_courant->suivant;
+        }
+        v_courant = v_courant->suivant;
+    }
+
+    // Bilan des gravités de l'accident
+    printf("\n   %s● %d tue(s)%s     ", ROUGE, nb_tues, RESET);
+    printf("%s● %d grave(s)%s     ", ORANGE, nb_graves, RESET);
+    printf("%s● %d leger(s)%s     ", JAUNE, nb_legers, RESET);
+    printf("%s● %d indemne(s)%s\n", VERT, nb_indemnes, RESET);
 }
 
+// Remplacement de l'ancien menu par le menu coloré du deuxième code
 void menu(pArbre racine){
+    if (racine == NULL){
+        printf("Aucune donnee disponible dans le fichier.\n");
+        return;
+    }
+
     int choix = 0;
     int annee = 0;
     int id = 0;
 
-    printf("============================\n");
-    printf("RECHERCHE D'UN ACCIDENT\n");
-    printf("============================\n");
+    printf("%s─────────────────────────────────────────────────%s\n", BLEU, RESET);
+    printf("%s|                                                |%s\n", BLEU, RESET);
+    printf("%s|            %sBIENVENUE SUR CRASH TECH%s            |%s\n", BLEU, BLANC, RESET, RESET);
+    printf("%s|                                                |%s\n", BLEU, RESET);
+    printf("%s─────────────────────────────────────────────────%s\n", BLEU, RESET);
+
+    printf("%sMode selectionne%s : CRASH_DATA - recherche d'accident\n", GRIS, RESET);
 
     do{
         do{
-            printf("\nAnnee de l'accident (2005-2024) : ");
+            printf("\n%sAnnee de l'accident%s (2005-2024)\n", BLANC, RESET);
+            printf("%sVotre choix%s : ", VERT, RESET);
             while (scanf("%d", &annee) != 1){
                 vider_buffer();
                 printf("Entree invalide : ");
             }
+            vider_buffer();
             if (annee < 2005 || annee > 2024){
-                printf("L'annee doit etre entre 2005 et 2024.\n");
+                printf("Erreur : l'annee doit etre entre 2005 et 2024.\n");
             }
         } while (annee < 2005 || annee > 2024);
-        
+
         do{
-            printf("Identifiant de l'accident : ");
+            printf("\n%sIdentifiant de l'accident%s\n", BLANC, RESET);
+            printf("%sVotre choix%s : ", VERT, RESET);
+
             while (scanf("%d", &id) != 1){
                 vider_buffer();
                 printf("Entree invalide : ");
             }
+            vider_buffer();
             if (id < 0 || id > 99999999){
-                printf("L'identifiant doit etre entre 0 et 99999999.\n");
+                printf("Erreur : l'identifiant doit etre entre 0 et 99999999.\n");
             }
         } while (id < 0 || id > 99999999);
-        
+
         pArbre trouve = rechercher_accident(racine, calculer_cle(annee, id));
+
         if (trouve == NULL){
-            printf("\nAucun accident ne correspond a cette recherche.\n");
+            printf("\n%sAucun accident ne correspond a cette recherche.%s\n", ORANGE, RESET);
         }
-        else{
-            afficher_accident(trouve);
+        else {
+            afficher_accident(trouve, annee, id);
         }
-        
+
         do{
-            printf("\n1. Rechercher un autre accident\n2. Quitter\nChoix : ");
+            printf("\nSouhaitez-vous effectuer une autre recherche ?\n");
+            printf("  %s1%s - Oui\n", JAUNE, RESET);
+            printf("  %s2%s - Non (quitter)\n", JAUNE, RESET);
+            printf("%sVotre choix%s : ", VERT, RESET);
             while (scanf("%d", &choix) != 1){
                 vider_buffer();
-                printf("Entree invalide : ");
+                printf("Entree invalide. Choix (1 ou 2) : ");
             }
-            if (choix < 1 || choix > 2){
-                printf("Le choix doit etre 1 ou 2.\n");
+            vider_buffer();
+            if (choix != 1 && choix != 2){
+                printf("Erreur : entrez 1 ou 2.\n");
             }
-        } while (choix < 1 || choix > 2);
+        } while (choix != 1 && choix != 2);
     } while (choix == 1);
+}
+
+// Ajout de la libération des listes de victimes et de véhicules
+void liberer_listes(Liste_vehicules *l) {
+    while (l != NULL) {
+        Liste_vehicules *suivant_v = l->suivant;
+        Liste_victimes *vi = l->l_vi;
+        while (vi != NULL) {
+            Liste_victimes *suivant_vi = vi->suivant;
+            free(vi);
+            vi = suivant_vi;
+        }
+        free(l);
+        l = suivant_v;
+    }
+}
+
+// Libération récursive de tous les nœuds de l'AVL et de leurs listes associées
+void liberer_arbre(pArbre a) {
+    if (a == NULL){
+        return;
+    }
+    liberer_arbre(a->gauche);
+    liberer_arbre(a->droit);
+    liberer_listes(a->l_ve);
+    free(a);
 }
 
 int main(int argc, char *argv[]){
@@ -408,5 +577,7 @@ int main(int argc, char *argv[]){
     // Lancement direct du menu de recherche (sans notion de mode)
     menu(racine);
 
+    // Libération de l'AVL avant la fin du programme
+    liberer_arbre(racine);
     return 0;
 }
