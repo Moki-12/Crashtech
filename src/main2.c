@@ -1,3 +1,11 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "age_data.h"
+#include "crash_data.h"
+#include "lire_fichier.h"
+#include "year_data.h"
+
 int main (char argc, char **argv){
   char *mode = argv[1];
 char *nom_fichier = argv[2];
