@@ -1,7 +1,8 @@
 all : crashtech
 
-year_data.o : "src/1°) year_data.c" include/year_data.h
-	gcc -c "src/1°) year_data.c" -Iinclude -o year_data.o
+year_data.o : "src/1°) year_data.c" include/year_data.h           //year_data.o : src/year_data.c include/year_data.h
+    gcc -c "src/1°) year_data.c" -Iinclude -o year_data.o                 //gcc -c src/year_data.c -Iinclude -o year_data.o
+
 
 ligne_year.o : "src/1°) ligne_year.c" include/year_data.h include/lire_fichier.h
 	gcc -c "src/1°) ligne_year.c" -Iinclude -o ligne_year.o
