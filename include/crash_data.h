@@ -33,5 +33,29 @@ void afficher_accident(pArbre a);
 void menu_crash(pArbre racine);
 void liberer_arbre(pArbre a);
 
+/*
+int max_val(int a, int b);
+int min_val(int a, int b);
+pArbre creerNoeud (int c);
+Liste_victimes *creationl_vi(int t, int ge, int a, int gr);
+Liste_vehicules *creationl_ve(int p, int v_id);
+Liste_vehicules *verif_vehicules(pArbre a, int v_id);
+Liste_vehicules *ajouter_vehicule(pArbre *accident, int purpose, int v_id);
+Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre, int age, int gravite);
+pArbre rotationgauche(pArbre a);
+pArbre rotationdroit(pArbre a);
+pArbre doublerotationgauche(pArbre a);
+pArbre doublerotationdroit(pArbre a);
+pArbre equilibrage(pArbre a);
+pArbre ajouter_noeud(pArbre a, int c, int *h);
+pArbre verif_existe(pArbre a, int c);
+int collée_chaine(int nb1, int nb2);
+int calculer_cle(int annee, int id);
+void lire_fichier(FILE *f, pArbre *a, char *nom_fichier);
+void vider_buffer();
+pArbre rechercher_accident(pArbre a, int c);
+void afficher_accident(pArbre a);
+void menu(pArbre racine);
+*/
 
 #endif
