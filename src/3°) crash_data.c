@@ -269,7 +269,7 @@ Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre,
     return nv_victime;
 }
 
-void lire_fichier (FILE *f, pArbre *a, char *nom_fichier){
+/*void lire_fichier (FILE *f, pArbre *a, char *nom_fichier){
     if (f == NULL || nom_fichier == NULL){
         exit (1);
     }
@@ -310,7 +310,7 @@ void lire_fichier (FILE *f, pArbre *a, char *nom_fichier){
         }
         ajouter_victime(&existe_vehicule, type, genre, age, gravite);
     }
-}
+}*/
 
 void vider_buffer() {
     int c = 0;
@@ -553,7 +553,7 @@ void liberer_arbre(pArbre a) {
     free(a);
 }
 
-int main(int argc, char *argv[]){
+/*int main(int argc, char *argv[]){
     // Si on veut passer le fichier en argument unique ou utiliser un nom par défaut
     char *nom_fichier = "data.csv";
     if (argc >= 2) {
@@ -579,4 +579,4 @@ int main(int argc, char *argv[]){
     // Libération de l'AVL avant la fin du programme
     liberer_arbre(racine);
     return 0;
-}
+}*/
