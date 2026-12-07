@@ -177,7 +177,6 @@ float calcul_max_pct(list_age *l, int filtre_type, int filtre_genre, int total_h
     while (courant != NULL) {
         float pct_h = calcul_pct(calcul_total_filtre(courant, filtre_type, 1), total_h);
         float pct_f = calcul_pct(calcul_total_filtre(courant, filtre_type, 2), total_f);
- 
         if ((filtre_genre == 0 || filtre_genre == 1) && pct_h > max_pct) {
             max_pct = pct_h;
         }
@@ -188,7 +187,7 @@ float calcul_max_pct(list_age *l, int filtre_type, int filtre_genre, int total_h
     }
     return max_pct;
 }
- 
+
 // Nombre de '#' : proportionnel au pourcentage, la plus grande barre fait LARGEUR_BARRE.
 int calcul_blocs(float pct, float max_pct) {
     if (pct <= 0.0f || max_pct <= 0.0f) {
@@ -203,7 +202,7 @@ int calcul_blocs(float pct, float max_pct) {
     }
     return blocs;
 }
- 
+
 char *nom_type(int t) {
     switch (t) {
         case 1: return "Conducteurs";
@@ -212,7 +211,7 @@ char *nom_type(int t) {
         default: return "Tous les types";
     }
 }
- 
+
 char *nom_genre(int s) {
     switch (s) {
         case 1: return "Hommes";
@@ -220,7 +219,7 @@ char *nom_genre(int s) {
         default: return "Tous les genres";
     }
 }
- 
+
 void affichage(list_age *l, int filtre_type, int filtre_genre, long ignorees) {
     if (l == NULL) {
         return;
@@ -229,7 +228,7 @@ void affichage(list_age *l, int filtre_type, int filtre_genre, long ignorees) {
     int total_f = 0;
     int total_s = 0;
     age_data *courant = l->tete;
- 
+
     // Totaux sur l'ensemble des ages (avec le filtre de type)
     while (courant != NULL) {
         total_h += calcul_total_filtre(courant, filtre_type, 1);
@@ -237,49 +236,76 @@ void affichage(list_age *l, int filtre_type, int filtre_genre, long ignorees) {
         total_s += calcul_total_filtre(courant, filtre_type, 3);
         courant = courant->suivant;
     }
- 
+
     int total_general = total_h + total_f + total_s;
-    int afficher_h = (filtre_genre == 0 || filtre_genre == 1);
-    int afficher_f = (filtre_genre == 0 || filtre_genre == 2);
+    int afficher_h = 0;
+    int afficher_f = 0;
+    if (filtre_genre == 0 || filtre_genre == 1) {
+        afficher_h = 1;
+    }
+    if (filtre_genre == 0 || filtre_genre == 2) {
+        afficher_f = 1;
+    }
+
     float max_pct = calcul_max_pct(l, filtre_type, filtre_genre, total_h, total_f);
-    float pas_pct = max_pct / LARGEUR_BARRE;     // pourcentage represente par un '#'
- 
+    float pas_pct = 0.0f;
+    if (max_pct > 0.0f) {
+        pas_pct = max_pct / LARGEUR_BARRE; // pourcentage represente par un '#'
+    }
+
     printf("\n");
-    printf("   ---------------------------------------------------------------------\n");
-    printf("   |                        %sPYRAMIDE DES AGES%s                          |\n", ROUGE, RESET);
-    printf("   ---------------------------------------------------------------------\n");
-    printf("   Type  : %s\n", nom_type(filtre_type));
-    printf("   Genre : %s\n", nom_genre(filtre_genre));
+    printf("   -------------------------------------------------------------------------\n");
+    printf("   |                          %sPYRAMIDE DES AGES%s                          |\n", ROUGE, RESET);
+    printf("   -------------------------------------------------------------------------\n");
+    printf("   Type    : %s\n", nom_type(filtre_type));
+    printf("   Genre   : %s\n", nom_genre(filtre_genre));
     printf("   Echelle : %s1 # = %.2f %%%s (pourcentage du total de chaque genre)\n", JAUNE, pas_pct, RESET);
-    printf("   ---------------------------------------------------------------------\n");
-    // Colonnes : [8 + 20] gauche | [13] age | [20 + 1 + 7] droite
-    printf("   %s           HOMMES           %s     AGE     %s           FEMMES           %s\n",
+    printf("   -------------------------------------------------------------------------\n");
+    printf("   %s           HOMMES            %s|     AGE     |%s          FEMMES           %s\n",
            BLEU, RESET, ROSE, RESET);
-    printf("   ---------------------------------------------------------------------\n");
- 
+    printf("   -------------------------------------------------------------------------\n");
+
     courant = l->tete;
- 
+
     while (courant != NULL) {
         int nb_h = calcul_total_filtre(courant, filtre_type, 1);
         int nb_f = calcul_total_filtre(courant, filtre_type, 2);
- 
+
+        int effectif_visible = 0;
+        if (afficher_h) {
+            effectif_visible += nb_h;
+        }
+        if (afficher_f) {
+            effectif_visible += nb_f;
+        }
+
         // On saute les ages sans aucune personne pour le filtre choisi
-        if ((afficher_h ? nb_h : 0) + (afficher_f ? nb_f : 0) == 0) {
+        if (effectif_visible == 0) {
             courant = courant->suivant;
             continue;
         }
- 
+
         float pct_h = calcul_pct(nb_h, total_h);
         float pct_f = calcul_pct(nb_f, total_f);
-        int bloc_h = calcul_blocs(pct_h, max_pct);
-        int bloc_f = calcul_blocs(pct_f, max_pct);
- 
+
+        int bloc_h = 0;
+        if (afficher_h) {
+            bloc_h = calcul_blocs(pct_h, max_pct);
+        }
+
+        int bloc_f = 0;
+        if (afficher_f) {
+            bloc_f = calcul_blocs(pct_f, max_pct);
+        }
+
         printf("   ");
- 
+
         // Colonne hommes : pourcentage a l'extremite gauche, barre alignee vers le centre
         if (afficher_h) {
             printf("%s%6.2f%%%s ", BLEU, pct_h, RESET);
-            printf("%*s", LARGEUR_BARRE - bloc_h, "");
+            for (int i = 0; i < LARGEUR_BARRE - bloc_h; i++) {
+                printf(" ");
+            }
             printf("%s", BLEU);
             for (int i = 0; i < bloc_h; i++) {
                 printf("#");
@@ -287,29 +313,38 @@ void affichage(list_age *l, int filtre_type, int filtre_genre, long ignorees) {
             printf("%s", RESET);
         }
         else {
-            printf("%*s", 8 + LARGEUR_BARRE, "");
+            for (int i = 0; i < 8 + LARGEUR_BARRE; i++) {
+                printf(" ");
+            }
         }
- 
-        printf(" | %s%3d ans%s | ", JAUNE, courant->age, RESET);
- 
-        // Colonne femmes : barre depuis le centre, pourcentage a l'extremite droite
+
+        printf(" | %s%3d ans%s |", JAUNE, courant->age, RESET);
+
+        // Colonne femmes : barre depuis le centre, pourcentage pousse a l'extremite droite
         if (afficher_f) {
-            printf("%s", ROSE);
+            printf(" %s", ROSE);
             for (int i = 0; i < bloc_f; i++) {
                 printf("#");
             }
             printf("%s", RESET);
-            printf("%*s", LARGEUR_BARRE - bloc_f, "");
+            for (int i = 0; i < LARGEUR_BARRE - bloc_f; i++) {
+                printf(" ");
+            }
             printf(" %s%6.2f%%%s", ROSE, pct_f, RESET);
         }
- 
+        else {
+            for (int i = 0; i < LARGEUR_BARRE + 8; i++) {
+                printf(" ");
+            }
+        }
+
         printf("\n");
         courant = courant->suivant;
     }
- 
-    printf("   ---------------------------------------------------------------------\n");
-    printf("   BILAN : %s\n", nom_type(filtre_type));
- 
+
+    printf("   -------------------------------------------------------------------------\n");
+    printf("   Bilan selon : %s\n", nom_type(filtre_type));
+
     if (filtre_genre == 0) {
         printf("   Nombre total : %d personnes\n", total_general);
         printf("   Total hommes : %5.1f %%\n", calcul_pct(total_h, total_general));
@@ -325,7 +360,7 @@ void affichage(list_age *l, int filtre_type, int filtre_genre, long ignorees) {
         printf("   Nombre total : %d femmes\n", total_f);
     }
     printf("   %sLignes ignorees (donnees manquantes ou aberrantes) : %ld%s\n", GRIS, ignorees, RESET);
-    printf("   ---------------------------------------------------------------------\n");
+    printf("   -------------------------------------------------------------------------\n");
 }
  
 void menu(list_age *l, long ignorees) {
