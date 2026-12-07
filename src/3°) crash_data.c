@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "crash_data.h"
+//#include "crash_data.h"
 
 
 #define RESET "\033[0m"
@@ -269,8 +269,7 @@ Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre,
     return nv_victime;
 }
 
-
-/*void lire_fichier (FILE *f, pArbre *a, char *nom_fichier){
+void lire_fichier (FILE *f, pArbre *a, char *nom_fichier){
     if (f == NULL || nom_fichier == NULL){
         exit (1);
     }
@@ -311,7 +310,7 @@ Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre,
         }
         ajouter_victime(&existe_vehicule, type, genre, age, gravite);
     }
-}*/
+}
 
 void vider_buffer() {
     int c = 0;
