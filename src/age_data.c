@@ -254,16 +254,16 @@ void affichage(list_age *l, int filtre_type, int filtre_genre, long ignorees) {
     }
 
     printf("\n");
-    printf("   -------------------------------------------------------------------------\n");
+    printf("   ----------------------------------------------------------------------\n");
     printf("   |                          %sPYRAMIDE DES AGES%s                          |\n", ROUGE, RESET);
-    printf("   -------------------------------------------------------------------------\n");
+    printf("   ----------------------------------------------------------------------\n");
     printf("   Type    : %s\n", nom_type(filtre_type));
     printf("   Genre   : %s\n", nom_genre(filtre_genre));
     printf("   Echelle : %s1 # = %.2f %%%s (pourcentage du total de chaque genre)\n", JAUNE, pas_pct, RESET);
-    printf("   -------------------------------------------------------------------------\n");
+    printf("   ----------------------------------------------------------------------\n");
     printf("   %s           HOMMES            %s|     AGE     |%s          FEMMES           %s\n",
            BLEU, RESET, ROSE, RESET);
-    printf("   -------------------------------------------------------------------------\n");
+    printf("   ----------------------------------------------------------------------\n");
 
     courant = l->tete;
 
@@ -300,10 +300,14 @@ void affichage(list_age *l, int filtre_type, int filtre_genre, long ignorees) {
 
         printf("   ");
 
-        // Colonne hommes : pourcentage a l'extremite gauche, barre alignee vers le centre
+        // Colonne hommes 
         if (afficher_h) {
-            printf("%s%6.2f%%%s ", BLEU, pct_h, RESET);
-            for (int i = 0; i < LARGEUR_BARRE - bloc_h; i++) {
+            printf("%s%6.2f%%%s  ", BLEU, pct_h, RESET);
+            int espaces_h = LARGEUR_BARRE - bloc_h - 1;
+            if (espaces_h < 0) {
+                espaces_h = 0;
+            }
+            for (int i = 0; i < espaces_h; i++) {
                 printf(" ");
             }
             printf("%s", BLEU);
@@ -320,31 +324,29 @@ void affichage(list_age *l, int filtre_type, int filtre_genre, long ignorees) {
 
         printf(" | %s%3d ans%s |", JAUNE, courant->age, RESET);
 
-        // Colonne femmes : barre depuis le centre, pourcentage pousse a l'extremite droite
+        // Colonne femmes 
         if (afficher_f) {
             printf(" %s", ROSE);
             for (int i = 0; i < bloc_f; i++) {
                 printf("#");
             }
             printf("%s", RESET);
-            for (int i = 0; i < LARGEUR_BARRE - bloc_f; i++) {
+            int espaces_f = LARGEUR_BARRE - bloc_f + 1;
+            for (int i = 0; i < espaces_f; i++) {
                 printf(" ");
             }
-            printf(" %s%6.2f%%%s", ROSE, pct_f, RESET);
+            printf("%s%6.2f%%%s", ROSE, pct_f, RESET);
         }
         else {
             for (int i = 0; i < LARGEUR_BARRE + 8; i++) {
                 printf(" ");
             }
         }
-
         printf("\n");
         courant = courant->suivant;
     }
-
-    printf("   -------------------------------------------------------------------------\n");
-    printf("   Bilan selon : %s\n", nom_type(filtre_type));
-
+    printf("   ----------------------------------------------------------------------\n");
+    printf("   BILAN : %s\n", nom_type(filtre_type));
     if (filtre_genre == 0) {
         printf("   Nombre total : %d personnes\n", total_general);
         printf("   Total hommes : %5.1f %%\n", calcul_pct(total_h, total_general));
@@ -360,8 +362,9 @@ void affichage(list_age *l, int filtre_type, int filtre_genre, long ignorees) {
         printf("   Nombre total : %d femmes\n", total_f);
     }
     printf("   %sLignes ignorees (donnees manquantes ou aberrantes) : %ld%s\n", GRIS, ignorees, RESET);
-    printf("   -------------------------------------------------------------------------\n");
+    printf("   ----------------------------------------------------------------------\n");
 }
+
  
 void menu(list_age *l, long ignorees) {
     if (l == NULL) {
