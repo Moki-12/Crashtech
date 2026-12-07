@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "year_data.h"
+//#include "year_data.h"
 
 #define RESET "\033[0m"
 #define BLEU "\033[94m"
@@ -51,7 +51,7 @@ int trouver_indice (year_data *tab, int année){
 }
 
 //lit le fichier et rempli le tableau en fonction des informations
-/*void lire_fichier_année_accidents(FILE *f, year_data *tab, char *nom_fichier){
+void lire_fichier_année_accidents(FILE *f, year_data *tab, char *nom_fichier){
 
     if (nom_fichier == NULL || tab == NULL){
         exit(2);
@@ -88,12 +88,12 @@ int trouver_indice (year_data *tab, int année){
         if (i == -1){
             continue;
         }
-        
+        if (accident_act > tab[i].accidents){
+        tab[i].accidents = accident_act;
+        }
         // Comptage des accidents
         if (annee_fichier != annee_prec ||
             accident_act != accident_prec){
-
-            tab[i].accidents++;
 
             annee_prec = annee_fichier;
             accident_prec = accident_act;
@@ -106,7 +106,7 @@ int trouver_indice (year_data *tab, int année){
     }
 
     fclose(f);
-}*/
+}
 
 
 
@@ -120,11 +120,11 @@ void affichage (year_data *tab, int annee){
         exit(5);
     }
     printf("\n%sAnnée %d%s\n\n", ROUGE, annee, RESET);
-    printf("%s▶%s %-20s %10d\n", CYAN, RESET, "Nombre d'accidents", tab[p].accidents);
-    printf("%s●%s %-20s %10d\n", ROUGE, RESET, "Tués", tab[p].severite[1]);
-    printf("%s●%s %-20s %10d\n", ORANGE, RESET, "Blessés graves", tab[p].severite[2]);
-    printf("%s●%s %-20s %10d\n", JAUNE, RESET, "Blessés légers", tab[p].severite[3]);
-    printf("%s●%s %-20s %10d\n", VERT, RESET, "Indemnes", tab[p].severite[0]);
+    printf("%s▶%s %-25s %10d\n", CYAN, RESET, "Nombre d'accidents", tab[p].accidents);
+    printf("%s●%s %-25s %10d\n", ROUGE, RESET, "Tués", tab[p].severite[1]);
+    printf("%s●%s %-25s %10d\n", ORANGE, RESET, "Blessés graves", tab[p].severite[2]);
+    printf("%s●%s %-25s %10d\n", JAUNE, RESET, "Blessés légers", tab[p].severite[3]);
+    printf("%s●%s %-25s %10d\n", VERT, RESET, "Indemnes", tab[p].severite[0]);
 
     int total = tab[p].severite[0] + tab[p].severite[1] + tab[p].severite[2] + tab[p].severite[3];
     printf("\n%-20s %10d\n", "Total des victimes", total);
