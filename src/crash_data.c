@@ -416,8 +416,7 @@ void afficher_accident(pArbre a, int annee, int id) {
             printf("   Aucune victime.\n");
         }
         while (vi_courant != NULL) {
-            printf("   - %-12s %-7s %3d ans   ",
-                   nom_type(vi_courant->type), nom_genre(vi_courant->genre), vi_courant->age);
+            printf("   - %-12s %-7s %3d ans   ", nom_type(vi_courant->type), nom_genre(vi_courant->genre), vi_courant->age);
             if (vi_courant->gravite == 1) {
                 printf("%s● Indemne%s\n", VERT, RESET);
             }
@@ -448,7 +447,6 @@ void afficher_accident(pArbre a, int annee, int id) {
     else {
         printf("   %sTotal des victimes : %d victimes%s\n", BLANC, nb_victimes, RESET);
     }
-
     printf("   %s● %d tue(s)%s    ", ROUGE, nb_tues, RESET);
     printf("%s● %d grave(s)%s    ", ORANGE, nb_graves, RESET);
     printf("%s● %d leger(s)%s    ", JAUNE, nb_legers, RESET);
