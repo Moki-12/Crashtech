@@ -454,7 +454,7 @@ void afficher_accident(pArbre a, int annee, int id) {
 }
 
 // Remplacement de l'ancien menu par le menu coloré du deuxième code
-void menu(pArbre racine){
+void menu_crash(pArbre racine){
     if (racine == NULL){
         printf("Aucune donnee disponible dans le fichier.\n");
         return;
