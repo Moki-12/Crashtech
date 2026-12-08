@@ -41,6 +41,9 @@ traiter_ligne_crash (l, racine);
   }
   menu_crash (racine);
 }
+  else {
+    printf ("Mode inconnue\n");
+  }
 fclose(f);
   free(list_age);
   free(l);
