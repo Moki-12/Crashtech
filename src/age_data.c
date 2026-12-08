@@ -366,7 +366,7 @@ void affichage(list_age *l, int filtre_type, int filtre_genre, long ignorees) {
 }
 
  
-void menu(list_age *l, long ignorees) {
+void menu_age(list_age *l, long ignorees) {
     if (l == NULL) {
         return;
     }
