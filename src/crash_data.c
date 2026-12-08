@@ -257,10 +257,11 @@ Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre,
     if (nv_victime == NULL){
         return NULL;
     }
-
+// si il n'y avait pas de victimes associer à la voiture la tête de cette liste vas pointer sur cette nouvelle victime
     if ((*vehicule)->l_vi == NULL){
         (*vehicule)->l_vi = nv_victime;
     }
+        //sinon on vas empiler la nouvelle victime
     else {
         nv_victime->suivant = (*vehicule)->l_vi;
         (*vehicule)->l_vi = nv_victime;
