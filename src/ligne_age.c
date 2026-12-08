@@ -4,7 +4,7 @@
 #include "lire_fichier.h"
 #include "age_data.h"
 
-long traiter_ligne_age (ligne_fichier *l_f, list_age, *l_a){
+long traiter_ligne_age (ligne_fichier *l_f, list_age *l_a){
 if (l_f == NULL){
 return;
 }
