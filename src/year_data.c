@@ -130,7 +130,7 @@ void affichage (year_data *tab, int annee){
     printf("\n%-20s %10d\n", "Total des victimes", total);
 }
 
-void menu(year_data *tab){
+void menu_year (year_data *tab){
     if(tab == NULL){
         exit(6);
     }
