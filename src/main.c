@@ -6,13 +6,25 @@
 #include "lire_fichier.h"
 #include "year_data.h"
 
-int main (char argc, char **argv){
+int main (int argc, char **argv){
   char *mode = argv[1];
 char *nom_fichier = argv[2];
-ligne_fichier *l = malloc(sizeof(liste_fichier));
+ligne_fichier *l = malloc(sizeof(ligne_fichier));
+  if (l == NULL){
+    printf ("Erreur dynamique");
+    return 0;
+  }
   year_data tab[20];
   list_age *list_age = malloc(sizeof(list_age));
+  if (list_age == NULL){
+    printf ("Erreur dynamique");
+    return 0;
+  }
   pArbre racine = malloc(sizeof(Arbre));
+  if (racine == NULL){
+    printf ("Erreur dynamique");
+    return 0;
+  }
 FILE *f = fopen (nom_fichier, "r");
   if ( f == NULL){
     printf("Erreur, le fichier n'existe pas");
