@@ -20,20 +20,26 @@ FILE *f = fopen (nom_fichier, "r");
   }
 char entete[200];
   fgets(entete, 199, f);
-while ((lire_ligne_fichier(f, l)) == 1){
+
 if ((strcmp (mode, "YEAR_DATA")) == 0){
   initTab (tab);
+  while ((lire_ligne_fichier(f, l)) == 1){
 traiter_ligne_year (l, tab);
-  menu(tab);
+  }
+  menu_year(tab);
 }
 else if ((strcmp(mode, "AGE_DATA")) == 0){
-long ignorées = traiter_ligne_age (l, list_age);
-  menu (list_age, ignorées);
+  long ignorées = 0;
+  while ((lire_ligne_fichier(f, l)) == 1){
+    ignorées += traiter_ligne_age (l, list_age);
+  }
+  menu_age (list_age, ignorées);
 }
 else if ((strcmp(mode, "CRASH_DATA")) == 0){
+  while ((lire_ligne_fichier(f, l)) == 1){
 traiter_ligne_crash (l, racine);
-  menu (racine);
-}
+  }
+  menu_crash (racine);
 }
 fclose(f);
   free(list_age);
