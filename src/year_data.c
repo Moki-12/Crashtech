@@ -27,6 +27,7 @@ void viderBuffer() {
         c = getchar();
     }
 }
+
 //initialiser le tableau à vide
 void initTab (year_data *tab){
     for (int i=0; i<20; i++){
@@ -37,6 +38,7 @@ void initTab (year_data *tab){
         }
     }
 }
+
 //cherche la case dans le tableau correspondant à l'année
 int trouver_indice (year_data *tab, int année){
     if (tab == NULL){
