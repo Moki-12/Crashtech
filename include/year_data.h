@@ -21,7 +21,7 @@
 typedef struct {
     int annee;
     int accidents;
-    int severite[4];
+    int severite[4]; // chaque case represente une severite
 } year_data;
 
 /* Prototypes des fonctions */
