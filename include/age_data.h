@@ -27,7 +27,7 @@ typedef struct chainon {
     struct chainon *suivant;
 } age_data;
 
-typedef struct liste {
+typedef struct {
     age_data *tete;
 } list_age;
 
