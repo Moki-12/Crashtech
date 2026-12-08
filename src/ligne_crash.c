@@ -27,3 +27,4 @@ int c = collée_chaine (l->année, l->collision_id);
             existe_vehicule = ajouter_vehicule(&existe_noeud, l->purpose, l->vehicule_id);
         }
         Liste_victimes *nv_victime = ajouter_victime(&existe_vehicule, l->user_type, l->genre, age, l->severity);
+}
