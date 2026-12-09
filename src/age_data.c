@@ -365,6 +365,246 @@ void affichage(list_age *l, int filtre_type, int filtre_genre, long ignorees) {
     printf("   ----------------------------------------------------------------------\n");
 }
 
+
+
+
+
+
+// Nombre de '#' pour la vue par type : la plus grande barre fait LARGEUR_BARRE_TYPE.
+int calcul_blocs_type(float pct, float max_pct) {
+    if (pct <= 0.0f || max_pct <= 0.0f) {
+        return 0;
+    }
+    int blocs = (int)(pct / max_pct * LARGEUR_BARRE_TYPE + 0.5f);
+    if (blocs < 1) {
+        blocs = 1;      // une valeur non nulle reste visible
+    }
+    if (blocs > LARGEUR_BARRE_TYPE) {
+        blocs = LARGEUR_BARRE_TYPE;
+    }
+    return blocs;
+}
+
+// Plus grand pourcentage affiche dans la vue par type. 
+float calcul_max_pct_type(list_age *l, int filtre_type, int filtre_genre, int total_c, int total_p, int total_pi) {
+    if (l == NULL) {
+        return 0.0f;
+    }
+    float max_pct = 0.0f;
+    age_data *courant = l->tete;
+    while (courant != NULL) {
+        float pct_c = calcul_pct(calcul_total_filtre(courant, 1, filtre_genre), total_c);
+        float pct_p = calcul_pct(calcul_total_filtre(courant, 2, filtre_genre), total_p);
+        float pct_pi = calcul_pct(calcul_total_filtre(courant, 3, filtre_genre), total_pi);
+        if ((filtre_type == 0 || filtre_type == 1) && pct_c > max_pct) {
+            max_pct = pct_c;
+        }
+        if ((filtre_type == 0 || filtre_type == 2) && pct_p > max_pct) {
+            max_pct = pct_p;
+        }
+        if ((filtre_type == 0 || filtre_type == 3) && pct_pi > max_pct) {
+            max_pct = pct_pi;
+        }
+        courant = courant->suivant;
+    }
+    return max_pct;
+}
+
+
+void affichage_type(list_age *l, int filtre_type, int filtre_genre, long ignorees) {
+    if (l == NULL) {
+        return;
+    }
+    int total_c = 0;
+    int total_p = 0;
+    int total_pi = 0;
+    age_data *courant = l->tete;
+
+    // Totaux sur l'ensemble des ages (avec le filtre de genre)
+    while (courant != NULL) {
+        total_c += calcul_total_filtre(courant, 1, filtre_genre);
+        total_p += calcul_total_filtre(courant, 2, filtre_genre);
+        total_pi += calcul_total_filtre(courant, 3, filtre_genre);
+        courant = courant->suivant;
+    }
+
+    int afficher_c = 0;
+    int afficher_p = 0;
+    int afficher_pi = 0;
+    if (filtre_type == 0 || filtre_type == 1) {
+        afficher_c = 1;
+    }
+    if (filtre_type == 0 || filtre_type == 2) {
+        afficher_p = 1;
+    }
+    if (filtre_type == 0 || filtre_type == 3) {
+        afficher_pi = 1;
+    }
+    int total_general = 0;
+    if (afficher_c) {
+        total_general += total_c;
+    }
+    if (afficher_p) {
+        total_general += total_p;
+    }
+    if (afficher_pi) {
+        total_general += total_pi;
+    }
+    float max_pct = calcul_max_pct_type(l, filtre_type, filtre_genre, total_c, total_p, total_pi);
+    float pas_pct = 0.0f;
+    if (max_pct > 0.0f) {
+        pas_pct = max_pct / LARGEUR_BARRE_TYPE; // pourcentage represente par un '#'
+    }
+    printf("\n");
+    printf("   ------------------------------------------------------------------------\n");
+    printf("   |                         %sREPARTITION PAR TYPE%s                         |\n", ROUGE, RESET);
+    printf("   ------------------------------------------------------------------------\n");
+    printf("   Type    : %s\n", nom_type(filtre_type));
+    printf("   Genre   : %s\n", nom_genre(filtre_genre));
+    printf("   Echelle : %s1 # = %.2f %%%s (pourcentage du total de chaque type)\n", JAUNE, pas_pct, RESET);
+    printf("   ------------------------------------------------------------------------\n");
+    printf("   %s  AGE  %s |", BLANC, RESET);
+    if (afficher_c) {
+        printf(" %s%-19s%s ", VERT, "Conducteurs", RESET);
+    }
+    else {
+        for (int i = 0; i < 21; i++) {
+            printf(" ");
+        }
+    }
+    if (afficher_p) {
+        printf(" %s%-19s%s ", BLEU, "Passagers", RESET);
+    }
+    else {
+        for (int i = 0; i < 21; i++) {
+            printf(" ");
+        }
+    }
+    if (afficher_pi) {
+        printf(" %s%-19s%s ", ROUGE, "Pietons", RESET);
+    }
+    else {
+        for (int i = 0; i < 21; i++) {
+            printf(" ");
+        }
+    }
+    printf("\n");
+    printf("   ------------------------------------------------------------------------\n");
+
+    courant = l->tete;
+    while (courant != NULL) {
+        int nb_c = calcul_total_filtre(courant, 1, filtre_genre);
+        int nb_p = calcul_total_filtre(courant, 2, filtre_genre);
+        int nb_pi = calcul_total_filtre(courant, 3, filtre_genre);
+
+        int effectif_visible = 0;
+        if (afficher_c) {
+            effectif_visible += nb_c;
+        }
+        if (afficher_p) {
+            effectif_visible += nb_p;
+        }
+        if (afficher_pi) {
+            effectif_visible += nb_pi;
+        }
+
+        // On saute les ages sans aucune personne pour le filtre choisi
+        if (effectif_visible == 0) {
+            courant = courant->suivant;
+            continue;
+        }
+        float pct_c = calcul_pct(nb_c, total_c);
+        float pct_p = calcul_pct(nb_p, total_p);
+        float pct_pi = calcul_pct(nb_pi, total_pi);
+        int bloc_c = 0;
+        if (afficher_c) {
+            bloc_c = calcul_blocs_type(pct_c, max_pct);
+        }
+        int bloc_p = 0;
+        if (afficher_p) {
+            bloc_p = calcul_blocs_type(pct_p, max_pct);
+        }
+        int bloc_pi = 0;
+        if (afficher_pi) {
+            bloc_pi = calcul_blocs_type(pct_pi, max_pct);
+        }
+        printf("   %s%3d ans%s |", JAUNE, courant->age, RESET);
+
+        // Colonne conducteurs
+        if (afficher_c) {
+            printf(" %s%6.2f%%%s ", VERT, pct_c, RESET);
+            printf("%s", VERT);
+            for (int i = 0; i < bloc_c; i++) {
+                printf("#");
+            }
+            printf("%s", RESET);
+            for (int i = 0; i < LARGEUR_BARRE_TYPE - bloc_c; i++) {
+                printf(" ");
+            }
+            printf("  ");
+        }
+        else {
+            for (int i = 0; i < 21; i++) {
+                printf(" ");
+            }
+        }
+
+        // Colonne passagers
+        if (afficher_p) {
+            printf(" %s%6.2f%%%s ", BLEU, pct_p, RESET);
+            printf("%s", BLEU);
+            for (int i = 0; i < bloc_p; i++) {
+                printf("#");
+            }
+            printf("%s", RESET);
+            for (int i = 0; i < LARGEUR_BARRE_TYPE - bloc_p; i++) {
+                printf(" ");
+            }
+            printf("  ");
+        }
+        else {
+            for (int i = 0; i < 21; i++) {
+                printf(" ");
+            }
+        }
+
+        // Colonne pietons
+        if (afficher_pi) {
+            printf(" %s%6.2f%%%s ", ROUGE, pct_pi, RESET);
+            printf("%s", ROUGE);
+            for (int i = 0; i < bloc_pi; i++) {
+                printf("#");
+            }
+            printf("%s", RESET);
+            for (int i = 0; i < LARGEUR_BARRE_TYPE - bloc_pi; i++) {
+                printf(" ");
+            }
+            printf("  ");
+        }
+        else {
+            for (int i = 0; i < 21; i++) {
+                printf(" ");
+            }
+        }
+        printf("\n");
+        courant = courant->suivant;
+    }
+    printf("   ------------------------------------------------------------------------\n");
+    printf("   BILAN : %s - %s\n", nom_type(filtre_type), nom_genre(filtre_genre));
+    printf("   Nombre total : %d personnes\n", total_general);
+    if (filtre_type == 0) {
+        printf("   Total conducteurs : %5.1f %%\n", calcul_pct(total_c, total_general));
+        printf("   Total passagers   : %5.1f %%\n", calcul_pct(total_p, total_general));
+        printf("   Total pietons     : %5.1f %%\n", calcul_pct(total_pi, total_general));
+    }
+    printf("   %sLignes ignorees (donnees manquantes ou aberrantes) : %ld%s\n", GRIS, ignorees, RESET);
+    printf("   ------------------------------------------------------------------------\n");
+}
+
+
+
+
+
  
 void menu_age(list_age *l, long ignorees) {
     if (l == NULL) {
