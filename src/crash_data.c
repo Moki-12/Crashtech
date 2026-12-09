@@ -553,7 +553,7 @@ void liberer_arbre(pArbre a) {
     free(a);
 }
 
-int main(int argc, char *argv[]){
+/*int main(int argc, char *argv[]){
     // Si on veut passer le fichier en argument unique ou utiliser un nom par défaut
     char *nom_fichier = "data.csv";
     if (argc >= 2) {
@@ -580,3 +580,4 @@ int main(int argc, char *argv[]){
     liberer_arbre(racine);
     return 0;
 }
+*/
