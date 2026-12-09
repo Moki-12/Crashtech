@@ -20,7 +20,6 @@
 #define LARGEUR_BARRE_GENRE 20
 #define LARGEUR_BARRE_TYPE  10
 
-/* Structures de données */
 typedef struct chainon {
     int age;
     int tab[3][3]; // Pour chaque âge on conserve les effectifs selon les 3 types de personnes et les 3 genres.
@@ -31,16 +30,13 @@ typedef struct {
     age_data *tete;
 } list_age;
 
-/* Prototypes des fonctions */
+
 void viderBuffer(void);
 age_data *creation(int a);
 void remplir_chainon(age_data *a, int g, int t);
 void ajouter(list_age *l, age_data *a);
 age_data *verif_exist(list_age *l, int age);
 void libere_liste(list_age *l);
-
-/* Note : Décommentez la ligne ci-dessous si vous implémentez la lecture de fichier */
-/* void lire_ficher(FILE *f, age_data *a_d, char *nom_fichier, list_age *l); */
 
 float calcul_pct(int valeur, int total);
 int calcul_total_filtre(age_data *a, int filtre_type, int filtre_genre);
@@ -52,6 +48,6 @@ char *nom_genre(int s);
 
 void afficher_colonne_barre(float pct, float pas_pct, int largeur_max, char *couleur);
 void affichage(list_age *l, int filtre_type, int filtre_genre);
-void menu(list_age *l);
+void menu_age(list_age *l);
 
 #endif
