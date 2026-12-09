@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Codes couleur ANSI */
+
 #define RESET   "\033[0m"
 #define BLEU    "\033[94m"
 #define ROSE    "\033[95m"
@@ -17,7 +17,7 @@
 #define ORANGE  "\033[38;5;208m"
 #define CYAN    "\033[96m"
 
-/* Structure de données */
+
 typedef struct {
     int annee;
     int accidents;
@@ -29,10 +29,8 @@ void viderBuffer(void);
 void initTab(year_data *tab);
 int trouver_indice(year_data *tab, int année);
 
-/* Note : Décommentez la ligne ci-dessous si vous activez la fonction de lecture du fichier */
-/* void lire_fichier_année_accidents(FILE *f, year_data *tab, char *nom_fichier); */
 
 void affichage(year_data *tab, int annee);
-void menu(year_data *tab);
+void menu_year(year_data *tab);
 
 #endif /* YEAR_DATA_H */
