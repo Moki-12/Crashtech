@@ -6,7 +6,7 @@
 
 long traiter_ligne_age (ligne_fichier *l_f, list_age *l_a){
 if (l_f == NULL){
-return;
+return 0;
 }
   long ignorées = 0; 
 int age = l_f->année - l_f->naissance;
