@@ -630,9 +630,9 @@ void menu_age(list_age *l, long ignorees) {
             printf("%sVotre choix%s : ", VERT, RESET);
  
             while (scanf("%d", &filtre_genre) != 1) {
-                if (feof(stdin)) {
+                /*if (feof(stdin)) {
                     exit(0);
-                }
+                }*/
                 viderBuffer();
                 printf("%sEntree invalide%s : ", GRIS, RESET);
             }
@@ -651,9 +651,9 @@ void menu_age(list_age *l, long ignorees) {
             printf("%sVotre choix%s : ", VERT, RESET);
  
             while (scanf("%d", &filtre_type) != 1) {
-                if (feof(stdin)) {
+               /*if (feof(stdin)) {
                     exit(0);
-                }
+                }*/
                 viderBuffer();
                 printf("%sEntree invalide%s : ", GRIS, RESET);
             }
