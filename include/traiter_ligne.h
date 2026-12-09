@@ -6,9 +6,9 @@
 #include "age_data.h"
 #include "crash_data.h"
 
-/* Prototypes des fonctions de traitement par ligne */
-void traiter_ligne_year(ligne_fichier *l, year_data *tab);
-void traiter_ligne_age(ligne_fichier *l_f, list_age *l_a);
-void traiter_ligne_crash(ligne_fichier *l, pArbre a);
+// les prototypes qui appelle les fonction permettant de lire le fichier en fonction du mode
+long traiter_ligne_year(ligne_fichier *l, year_data *tab);
+long traiter_ligne_age(ligne_fichier *l_f, list_age *l_a);
+long traiter_ligne_crash(ligne_fichier *l, pArbre a);
 
-#endif /* TRAITEMENT_LIGNES_H */
+#endif 
