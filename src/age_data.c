@@ -12,6 +12,7 @@
 #define RESET   "\033[0m"
  
 #define LARGEUR_BARRE 20     // Largeur maximale d'une barre (en nombre de '#')
+#define LARGEUR_BARRE_TYPE 10
 #define AGE_MAX 120          // Au-dela, l'age est considere comme une donnee aberrante
  
 typedef struct chainon {
@@ -220,7 +221,7 @@ char *nom_genre(int s) {
     }
 }
 
-void affichage(list_age *l, int filtre_type, int filtre_genre, long ignorees) {
+void affichage_genre(list_age *l, int filtre_type, int filtre_genre, long ignorees) {
     if (l == NULL) {
         return;
     }
@@ -634,11 +635,11 @@ void menu_age(list_age *l, long ignorees) {
                     exit(0);
                 }*/
                 viderBuffer();
-                printf("%sEntree invalide%s : ", GRIS, RESET);
+                printf("Entree invalide : ");
             }
             viderBuffer();
             if (filtre_genre < 0 || filtre_genre > 2) {
-                printf("%sErreur : entrez un chiffre entre 0 et 2.%s\n", GRIS, RESET);
+                printf("Erreur : entrez un chiffre entre 0 et 2.\n");
             }
         } while (filtre_genre < 0 || filtre_genre > 2);
  
@@ -655,18 +656,18 @@ void menu_age(list_age *l, long ignorees) {
                     exit(0);
                 }*/
                 viderBuffer();
-                printf("%sEntree invalide%s : ", GRIS, RESET);
+                printf("Entree invalide : ");
             }
             viderBuffer();
             if (filtre_type < 0 || filtre_type > 3) {
-                printf("%sErreur : entrez un chiffre entre 0 et 3.%s\n", GRIS, RESET);
+                printf("Erreur : entrez un chiffre entre 0 et 3.\n");
             }
         } while (filtre_type < 0 || filtre_type > 3);
      if (filtre_genre != 0){
       affichage_type (l, filtre_type, filtre_genre, ignorees);
      }
       else {
-        affichage(l, filtre_type, filtre_genre, ignorees);
+        affichage_genre (l, filtre_type, filtre_genre, ignorees);
       }
  
         do {
@@ -679,11 +680,11 @@ void menu_age(list_age *l, long ignorees) {
                     exit(0);
                 }
                 viderBuffer();
-                printf("%sEntree invalide. Choix (1 ou 2)%s : ", GRIS, RESET);
+                printf("Entree invalide. Choix (1 ou 2) : ");
             }
             viderBuffer();
             if (choix != 1 && choix != 2) {
-                printf("%sErreur : entrez 1 ou 2.%s\n", GRIS, RESET);
+                printf("Erreur : entrez 1 ou 2.\n");
             }
         } while (choix != 1 && choix != 2);
     } while (choix == 1);
