@@ -1,6 +1,3 @@
-// Prototypes des fonctions - GestionVoici le fichier d'en-tête **`crash_data.h`** correspondant à votre code en C. Il rassemble toutes les définitions de structures, les constantes (codes couleurs et largeurs) ainsi que les prototypes des fonctions.
-
-```c
 #ifndef CRASH_DATA_H
 #define CRASH_DATA_H
 
