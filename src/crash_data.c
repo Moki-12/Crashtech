@@ -364,7 +364,6 @@ const char *nom_purpose(int purpose) {
     }
 }
 
-//Remplacement de l'ancien affichage numérique par un affichage détaillé et coloré de l'accident
 void afficher_accident(pArbre a, int annee, int id) {
     if (a == NULL) {
         return;
@@ -400,24 +399,22 @@ void afficher_accident(pArbre a, int annee, int id) {
         v_courant = v_courant->suivant;
     }
 
-    // En-tete de l'accident aligne avec le reste du contenu
+    // En-tete de l'accident (sans encadre, aligne a gauche comme le reste)
     printf("\n");
-    printf("   %s──────────────────────────────%s\n", ROUGE, RESET);
-    printf("   %s| %s %sACCIDENT %d . %08d%s %s |%s\n", ROUGE, RESET, BLANC, annee, id, RESET, ROUGE, RESET);
-    printf("   %s──────────────────────────────%s\n\n", ROUGE, RESET);
+    printf("\n");
+    printf("%sACCIDENT %d . %08d%s\n\n", ROUGE, annee, id, RESET);
 
     // Affichage des vehicules et de leurs victimes
     v_courant = a->l_ve;
-    int num_v = 1;
 
     while (v_courant != NULL) {
-        printf("   %s▶%s %sVehicule %d%s %s.%s %s%s%s\n", CYAN, RESET, JAUNE, num_v++, RESET, GRIS, RESET, BLANC, nom_purpose(v_courant->purpose), RESET);
+        printf("%s▶%s %sVehicule %d%s %s.%s %s%s%s\n", CYAN, RESET, JAUNE, v_courant->vehicule_id, RESET, GRIS, RESET, BLANC, nom_purpose(v_courant->purpose), RESET);
         Liste_victimes *vi_courant = v_courant->l_vi;
         if (vi_courant == NULL) {
-            printf("   Aucune victime.\n");
+            printf("Aucune victime.\n");
         }
         while (vi_courant != NULL) {
-            printf("   - %-12s %-7s %3d ans   ", nom_type(vi_courant->type), nom_genre(vi_courant->genre), vi_courant->age);
+            printf("- %-12s %-7s %3d ans   ", nom_type(vi_courant->type), nom_genre(vi_courant->genre), vi_courant->age);
             if (vi_courant->gravite == 1) {
                 printf("%s● Indemne%s\n", VERT, RESET);
             }
@@ -436,23 +433,25 @@ void afficher_accident(pArbre a, int annee, int id) {
             vi_courant = vi_courant->suivant;
         }
 
-        // Deux lignes d'ecart entre chaque vehicule
-        printf("\n\n");
+        // Une ligne d'ecart entre chaque vehicule
+        printf("\n");
         v_courant = v_courant->suivant;
     }
 
     // Total des victimes et resume des gravites a la toute fin
     if (nb_victimes <= 1) {
-        printf("   %sTotal des victimes : %d victime%s\n", BLANC, nb_victimes, RESET);
+        printf("%sTotal des victimes : %d victime%s\n", BLANC, nb_victimes, RESET);
     }
     else {
-        printf("   %sTotal des victimes : %d victimes%s\n", BLANC, nb_victimes, RESET);
+        printf("%sTotal des victimes : %d victimes%s\n", BLANC, nb_victimes, RESET);
     }
-    printf("   %s● %d tue(s)%s    ", ROUGE, nb_tues, RESET);
+    printf("%s● %d tue(s)%s    ", ROUGE, nb_tues, RESET);
     printf("%s● %d grave(s)%s    ", ORANGE, nb_graves, RESET);
     printf("%s● %d leger(s)%s    ", JAUNE, nb_legers, RESET);
     printf("%s● %d indemne(s)%s\n\n", VERT, nb_indemnes, RESET);
 }
+
+
 
 // Remplacement de l'ancien menu par le menu coloré du deuxième code
 void menu_crash(pArbre racine){
