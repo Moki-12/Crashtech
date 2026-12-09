@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Codes couleur ANSI */
+
 #define RESET   "\033[0m"
 #define BLEU    "\033[94m"
 #define ROSE    "\033[95m"
@@ -33,7 +33,7 @@ typedef struct liste {
     Liste_victimes *l_vi;
 } Liste_vehicules;
 
-typedef struct chainon {
+typedef struct chainon_crash {
     int clé;
     struct chainon *gauche;
     struct chainon *droit;
