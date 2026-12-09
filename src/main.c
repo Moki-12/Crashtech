@@ -5,6 +5,7 @@
 #include "crash_data.h"
 #include "lire_fichier.h"
 #include "year_data.h"
+#include "traiter_ligne.h"
 
 int main (int argc, char **argv){
   char *mode = argv[1];
