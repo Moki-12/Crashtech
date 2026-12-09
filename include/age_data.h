@@ -5,7 +5,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Codes couleur ANSI */
 #define ROSE    "\033[0;35m"
 #define ROUGE   "\033[0;31m"
 #define BLEU    "\033[36m"
@@ -20,7 +19,7 @@
 #define LARGEUR_BARRE_GENRE 20
 #define LARGEUR_BARRE_TYPE  10
 
-typedef struct chainon {
+typedef struct chainon_age {
     int age;
     int tab[3][3]; // Pour chaque âge on conserve les effectifs selon les 3 types de personnes et les 3 genres.
     struct chainon *suivant;
