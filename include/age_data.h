@@ -5,48 +5,50 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define ROSE    "\033[0;35m"
-#define ROUGE   "\033[0;31m"
-#define BLEU    "\033[36m"
-#define JAUNE   "\033[33m"
-#define BLANC   "\033[1;37m"
-#define GRIS    "\033[90m"
-#define VERT    "\033[32m"
 #define RESET   "\033[0m"
+#define BLEU    "\033[94m"
+#define ROSE    "\033[95m"
+#define GRIS    "\033[90m"
+#define BLANC   "\033[97m"
+#define JAUNE   "\033[93m"
+#define VERT    "\033[92m"
+#define ROUGE   "\033[91m"
+#define ORANGE  "\033[38;5;208m"
+#define CYAN    "\033[96m"
+
+#define LARGEUR_BARRE 20        // Largeur maximale d'une barre en vue par genre (en nombre de '#')
+#define LARGEUR_BARRE_TYPE 10   // Largeur maximale d'une barre en vue par type
+#define AGE_MAX 120             // Au-dela, l'age est considere comme une donnee aberrante
 
 #define PAS_PCT_GENRE 0.2f
 
-#define LARGEUR_BARRE_GENRE 20
-#define LARGEUR_BARRE_TYPE  10
-
 typedef struct chainon_age {
     int age;
-    int tab[3][3]; // Pour chaque âge on conserve les effectifs selon les 3 types de personnes et les 3 genres.
-    struct chainon *suivant;
+    int tab[3][3];
+    struct chainon_age *suivant;
 } age_data;
 
-typedef struct {
+typedef struct liste_age {
     age_data *tete;
 } list_age;
 
 
-void viderBuffer(void);
+void viderBuffer();
 age_data *creation(int a);
 void remplir_chainon(age_data *a, int g, int t);
-void ajouter(list_age *l, age_data *a);
 age_data *verif_exist(list_age *l, int age);
 void libere_liste(list_age *l);
-
 float calcul_pct(int valeur, int total);
 int calcul_total_filtre(age_data *a, int filtre_type, int filtre_genre);
-float calcul_max_pct(list_age *l, int filtre_type, int filtre_genre, int total_general);
-int calcul_blocs_max(float pct, float max_pct, float pas_pct, int largeur_max);
-
+float calcul_max_pct(list_age *l, int filtre_type, int filtre_genre, int total_h, int total_f);
+int calcul_blocs(float pct, float max_pct);
+int calcul_blocs_type(float pct, float max_pct);
+float calcul_max_pct_type(list_age *l, int filtre_type, int filtre_genre, int total_c, int total_p, int total_pi);
 char *nom_type(int t);
 char *nom_genre(int s);
-
-void afficher_colonne_barre(float pct, float pas_pct, int largeur_max, char *couleur);
-void affichage(list_age *l, int filtre_type, int filtre_genre);
-void menu_age(list_age *l);
+void affichage_age(list_age *l, int filtre_type, int filtre_genre, long ignorees);
+void affichage_type(list_age *l, int filtre_type, int filtre_genre, long ignorees);
+void menu_age(list_age *l, long ignorees);
 
 #endif
+
