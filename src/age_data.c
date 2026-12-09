@@ -662,8 +662,12 @@ void menu_age(list_age *l, long ignorees) {
                 printf("%sErreur : entrez un chiffre entre 0 et 3.%s\n", GRIS, RESET);
             }
         } while (filtre_type < 0 || filtre_type > 3);
- 
+     if (filtre_genre != 0){
+      affichage_type (l, filtre_type, filtre_genre, ignorees);
+     }
+      else {
         affichage(l, filtre_type, filtre_genre, ignorees);
+      }
  
         do {
             printf("\nSouhaitez-vous consulter d'autres statistiques ?\n");
