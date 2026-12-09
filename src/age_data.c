@@ -612,6 +612,7 @@ void menu_age(list_age *l, long ignorees) {
         return;
     }
     int choix = 0;
+    int vue = 1;
     int filtre_genre = 0;
     int filtre_type = 0;
  
@@ -623,6 +624,24 @@ void menu_age(list_age *l, long ignorees) {
     printf("%sMode selectionne%s : AGE_DATA - statistiques par age\n", GRIS, RESET);
  
     do {
+        // Choix de la vue : par genre ou par type de personne
+        do {
+            printf("\n%sAffichage de la repartition%s\n", BLANC, RESET);
+            printf("  %s1%s - Par genre (hommes / femmes)\n", JAUNE, RESET);
+            printf("  %s2%s - Par type de personne (conducteurs / passagers / pietons)\n", JAUNE, RESET);
+            printf("%sVotre choix%s : ", VERT, RESET);
+ 
+            while (scanf("%d", &vue) != 1) {
+                viderBuffer();
+                printf("Entree invalide : ");
+            }
+            viderBuffer();
+            if (vue < 1 || vue > 2) {
+                printf("Erreur : entrez 1 ou 2.\n");
+            }
+        } while (vue < 1 || vue > 2);
+ 
+        // Filtre sur le genre
         do {
             printf("\n%sGenre de la personne%s\n", BLANC, RESET);
             printf("  %s0%s - Tous\n", JAUNE, RESET);
@@ -631,11 +650,8 @@ void menu_age(list_age *l, long ignorees) {
             printf("%sVotre choix%s : ", VERT, RESET);
  
             while (scanf("%d", &filtre_genre) != 1) {
-                /*if (feof(stdin)) {
-                    exit(0);
-                }*/
                 viderBuffer();
-                printf("Entree invalide : ");
+                printf("Entree invalide :");
             }
             viderBuffer();
             if (filtre_genre < 0 || filtre_genre > 2) {
@@ -643,6 +659,7 @@ void menu_age(list_age *l, long ignorees) {
             }
         } while (filtre_genre < 0 || filtre_genre > 2);
  
+        // Filtre sur le type de personne
         do {
             printf("\n%sType de personne%s\n", BLANC, RESET);
             printf("  %s0%s - Tous\n", JAUNE, RESET);
@@ -652,9 +669,6 @@ void menu_age(list_age *l, long ignorees) {
             printf("%sVotre choix%s : ", VERT, RESET);
  
             while (scanf("%d", &filtre_type) != 1) {
-               /*if (feof(stdin)) {
-                    exit(0);
-                }*/
                 viderBuffer();
                 printf("Entree invalide : ");
             }
@@ -663,12 +677,13 @@ void menu_age(list_age *l, long ignorees) {
                 printf("Erreur : entrez un chiffre entre 0 et 3.\n");
             }
         } while (filtre_type < 0 || filtre_type > 3);
-     if (filtre_genre != 0){
-      affichage_type (l, filtre_type, filtre_genre, ignorees);
-     }
-      else {
-        affichage_genre (l, filtre_type, filtre_genre, ignorees);
-      }
+ 
+        if (vue == 1) {
+            affichage_genre(l, filtre_type, filtre_genre, ignorees);
+        }
+        else {
+            affichage_type(l, filtre_type, filtre_genre, ignorees);
+        }
  
         do {
             printf("\nSouhaitez-vous consulter d'autres statistiques ?\n");
@@ -676,9 +691,6 @@ void menu_age(list_age *l, long ignorees) {
             printf("  2 - Non (quitter)\n");
             printf("%sVotre choix%s : ", VERT, RESET);
             while (scanf("%d", &choix) != 1) {
-                if (feof(stdin)) {
-                    exit(0);
-                }
                 viderBuffer();
                 printf("Entree invalide. Choix (1 ou 2) : ");
             }
