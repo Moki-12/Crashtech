@@ -43,35 +43,9 @@ typedef struct chainon {
 
 typedef Noeud *pArbre;
 
-/* Prototypes des fonctions utilitaires et mathématiques */
-int max_val(int a, int b);
-int min_val(int a, int b);
-int collée_chaine(int nb1, int nb2);
-int calculer_cle(int annee, int id);
-void vider_buffer(void);
-
-/* Prototypes de manipulation des structures (Arbre AVL, Véhicules, Victimes) */
-pArbre creerNoeud(int c);
-Liste_victimes *creationl_vi(int t, int ge, int a, int gr);
-Liste_vehicules *creationl_ve(int p, int v_id);
-
-pArbre rotationgauche(pArbre a);
-pArbre rotationdroit(pArbre a);
-pArbre doublerotationgauche(pArbre a);
-pArbre doublerotationdroit(pArbre a);
-pArbre equilibrage(pArbre a);
-
-pArbre ajouter_noeud(pArbre a, int c, int *h);
-pArbre verif_existe(
-
-
-
-
-
 int max_val(int a, int b);
 int min_val(int a, int b);
 
-// Prototypes de création et gestion de l'AVL / listes
 pArbre creerNoeud(int c);
 Liste_victimes *creationl_vi(int t, int ge, int a, int gr);
 Liste_vehicules *creationl_ve(int p, int v_id);
@@ -90,15 +64,13 @@ int calculer_cle(int annee, int id);
 Liste_vehicules *verif_vehicules(pArbre a, int v_id);
 Liste_vehicules *ajouter_vehicule(pArbre *accident, int purpose, int v_id);
 Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre, int age, int gravite);
-
-// Prototypes d'interface, affichage et recherche
 void vider_buffer();
 pArbre rechercher_accident(pArbre a, int c);
 const char *nom_type(int type);
 const char *nom_genre(int genre);
 const char *nom_purpose(int purpose);
 void afficher_accident(pArbre a, int annee, int id);
-void menu(pArbre racine);
+void menu_crash(pArbre racine);
 
 // Prototypes de libération de la mémoire
 void liberer_listes(Liste_vehicules *l);
