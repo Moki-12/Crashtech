@@ -313,7 +313,7 @@ Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre,
     }
 }*/
 
-void vider_buffer() {
+static void vider_buffer() {
     int c = 0;
     while (c != '\n' && c != EOF) {
         c = getchar();
