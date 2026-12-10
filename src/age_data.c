@@ -204,7 +204,7 @@ int calcul_blocs(float pct, float max_pct) {
     return blocs;
 }
 
-char *nom_type(int t) {
+char *nom_type_age(int t) {
     switch (t) {
         case 1: return "Conducteurs";
         case 2: return "Passagers";
@@ -213,7 +213,7 @@ char *nom_type(int t) {
     }
 }
 
-char *nom_genre(int s) {
+char *nom_genre_age(int s) {
     switch (s) {
         case 1: return "Hommes";
         case 2: return "Femmes";
@@ -705,7 +705,7 @@ void menu_age(list_age *l, long ignorees) {
 }
 
  
-int main(int argc, char **argv) {
+/*int main(int argc, char **argv) {
     char *nom_fichier;
  
     if (argc == 2) {
@@ -730,5 +730,5 @@ int main(int argc, char **argv) {
     libere_liste(Liste);
     free(Liste);
     return 0;
-}
+}*/
  
