@@ -10,7 +10,7 @@ return;
   }
 int age = l->année - l->naissance;
 int c = collée_chaine (l->année, l->collision_id); // creer la clé en collant l'année au collision_id
-        pArbre existe_noeud = verif_existe(a, c); // regarder si le noeud existe dans l'arbre
+        pArbre existe_noeud = verif_existe(*a, c); // regarder si le noeud existe dans l'arbre
         if (existe_noeud == NULL){
             int h = 0;
             *a = ajouter_noeud(*a, c, &h); // ajouter le nouveau noeud dans l'arbre
