@@ -62,7 +62,7 @@ else if ((strcmp(mode, "AGE_DATA")) == 0){
   
 else if ((strcmp(mode, "CRASH_DATA")) == 0){
   while ((lire_ligne_fichier(f, l)) == 1){
-traiter_ligne_crash (l, racine);
+traiter_ligne_crash (l, &racine);
   }
   menu_crash (racine);
 }
@@ -71,6 +71,6 @@ traiter_ligne_crash (l, racine);
   }
 fclose(f);
   free(l);
-  free(racine);
+   liberer_arbre(racine);
 return 0;
 }
