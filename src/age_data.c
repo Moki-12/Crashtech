@@ -25,7 +25,7 @@ typedef struct liste {
     age_data *tete;
 } list_age;
  
-void viderBuffer() {    // robustesse
+static void viderBuffer() {    // robustesse
     int c = 0;
     while (c != '\n' && c != EOF) {
         c = getchar();
