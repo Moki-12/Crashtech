@@ -35,8 +35,8 @@ typedef struct liste {
 
 typedef struct chainon_crash {
     int clé;
-    struct chainon *gauche;
-    struct chainon *droit;
+    struct chainon_crash *gauche;
+    struct chainon_crash *droit;
     Liste_vehicules *l_ve;
     int equilibre; 
 } Noeud;
