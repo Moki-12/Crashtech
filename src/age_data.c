@@ -258,8 +258,8 @@ void affichage_genre(list_age *l, int filtre_type, int filtre_genre, long ignore
     printf("   ----------------------------------------------------------------------\n");
     printf("   |                          %sPYRAMIDE DES AGES%s                          |\n", ROUGE, RESET);
     printf("   ----------------------------------------------------------------------\n");
-    printf("   Type    : %s\n", nom_type(filtre_type));
-    printf("   Genre   : %s\n", nom_genre(filtre_genre));
+    printf("   Type    : %s\n", nom_type_age(filtre_type));
+    printf("   Genre   : %s\n", nom_genre_age(filtre_genre));
     printf("   Echelle : %s1 # = %.2f %%%s (pourcentage du total de chaque genre)\n", JAUNE, pas_pct, RESET);
     printf("   ----------------------------------------------------------------------\n");
     printf("   %s           HOMMES            %s|     AGE     |%s          FEMMES           %s\n",
