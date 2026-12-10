@@ -17,7 +17,6 @@
 #define ORANGE  "\033[38;5;208m"
 #define CYAN    "\033[96m"
 
-/* Structures de données */
 typedef struct liste2 {     
     int type;
     int genre;
@@ -64,7 +63,7 @@ int calculer_cle(int annee, int id);
 Liste_vehicules *verif_vehicules(pArbre a, int v_id);
 Liste_vehicules *ajouter_vehicule(pArbre *accident, int purpose, int v_id);
 Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre, int age, int gravite);
-void vider_buffer();
+//void vider_buffer();
 pArbre rechercher_accident(pArbre a, int c);
 const char *nom_type(int type);
 const char *nom_genre(int genre);
