@@ -23,3 +23,5 @@ lire_fichier.o : src/lire_fichier.c include/lire_fichier.h include/year_data.h i
 
 main.o : src/main.c include/lire_fichier.h include/year_data.h include/age_data.h include/crash_data.h
 	gcc -c src/main.c -Iinclude -o main.o
+crashtech: main.o year_data.o ligne_year.o age_data.o ligne_age.o crash_data.o ligne_crash.o lire_fichier.o
+	gcc $^ -o crashtech
