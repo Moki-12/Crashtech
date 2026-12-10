@@ -4,7 +4,7 @@
 #include "lire_fichier.h"
 #include "crash_data.h"
 
-void traiter_ligne_crash (ligne_fichier *l, pArbre a){
+void traiter_ligne_crash (ligne_fichier *l, pArbre *a){
   if (a == NULL || l == NULL){
 return;
   }
