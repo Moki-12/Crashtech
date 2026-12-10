@@ -347,7 +347,7 @@ void affichage_genre(list_age *l, int filtre_type, int filtre_genre, long ignore
         courant = courant->suivant;
     }
     printf("   ----------------------------------------------------------------------\n");
-    printf("   BILAN : %s\n", nom_type(filtre_type));
+    printf("   BILAN : %s\n", nom_type_age(filtre_type));
     if (filtre_genre == 0) {
         printf("   Nombre total : %d personnes\n", total_general);
         printf("   Total hommes : %5.1f %%\n", calcul_pct(total_h, total_general));
@@ -460,8 +460,8 @@ void affichage_type(list_age *l, int filtre_type, int filtre_genre, long ignoree
     printf("   ------------------------------------------------------------------------\n");
     printf("   |                         %sREPARTITION PAR TYPE%s                         |\n", ROUGE, RESET);
     printf("   ------------------------------------------------------------------------\n");
-    printf("   Type    : %s\n", nom_type(filtre_type));
-    printf("   Genre   : %s\n", nom_genre(filtre_genre));
+    printf("   Type    : %s\n", nom_type_age(filtre_type));
+    printf("   Genre   : %s\n", nom_genre_age(filtre_genre));
     printf("   Echelle : %s1 # = %.2f %%%s (pourcentage du total de chaque type)\n", JAUNE, pas_pct, RESET);
     printf("   ------------------------------------------------------------------------\n");
     printf("   %s  AGE  %s |", BLANC, RESET);
@@ -591,7 +591,7 @@ void affichage_type(list_age *l, int filtre_type, int filtre_genre, long ignoree
         courant = courant->suivant;
     }
     printf("   ------------------------------------------------------------------------\n");
-    printf("   BILAN : %s - %s\n", nom_type(filtre_type), nom_genre(filtre_genre));
+    printf("   BILAN : %s - %s\n", nom_type_age(filtre_type), nom_genre_age(filtre_genre));
     printf("   Nombre total : %d personnes\n", total_general);
     if (filtre_type == 0) {
         printf("   Total conducteurs : %5.1f %%\n", calcul_pct(total_c, total_general));
@@ -612,7 +612,6 @@ void menu_age(list_age *l, long ignorees) {
         return;
     }
     int choix = 0;
-    int vue = 1;
     int filtre_genre = 0;
     int filtre_type = 0;
  
