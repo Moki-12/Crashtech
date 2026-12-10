@@ -101,7 +101,7 @@ void libere_liste(list_age *l) {
  
 // Lit le fichier et remplit la liste. Retourne le nombre de lignes inutilisables
 // (champ manquant, genre/type non renseigne, annee de naissance ou age aberrant).
-long lire_fichier(const char *nom_fichier, list_age *l) {
+/*long lire_fichier(const char *nom_fichier, list_age *l) {
     if (nom_fichier == NULL || l == NULL) {
         exit(2);
     }
@@ -143,7 +143,7 @@ long lire_fichier(const char *nom_fichier, list_age *l) {
     }
     fclose(f);
     return ignorees;
-}
+}*/
  
 float calcul_pct(int valeur, int total) {
     if (total == 0) {
@@ -705,7 +705,7 @@ void menu_age(list_age *l, long ignorees) {
 }
 
  
-int main(int argc, char **argv) {
+/*int main(int argc, char **argv) {
     char *nom_fichier;
  
     if (argc == 2) {
@@ -730,5 +730,5 @@ int main(int argc, char **argv) {
     libere_liste(Liste);
     free(Liste);
     return 0;
-}
+}*/
  
