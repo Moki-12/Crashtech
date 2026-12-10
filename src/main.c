@@ -27,7 +27,8 @@ ligne_fichier *l = malloc(sizeof(ligne_fichier));
   }
   year_data tab[20];
   list_age *liste_age = malloc(sizeof(list_age));
-  if (list_age == NULL){
+   liste_age->tete = NULL;
+  if (liste_age == NULL){
     printf ("Erreur dynamique");
     return 0;
   }
@@ -55,11 +56,11 @@ traiter_ligne_year (l, tab);
 else if ((strcmp(mode, "AGE_DATA")) == 0){
   long ignorees = 0;
   while ((lire_ligne_fichier(f, l)) == 1){
-    ignorées += traiter_ligne_age(l, liste_age);
+    ignorees += traiter_ligne_age(l, liste_age);
   }
-  menu_age (list_age, ignorees);
-  libere_liste(liste);   // libere les chainons
-  free(liste);         // libere la structure de la liste
+  menu_age (liste_age, ignorees);
+  libere_liste(liste_age);   // libere les chainons
+  free(liste_age);         // libere la structure de la liste
 }
   
   
