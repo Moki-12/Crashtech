@@ -42,8 +42,8 @@ float calcul_max_pct(list_age *l, int filtre_type,int filtre_genre, int total_h,
 int calcul_blocs(float pct, float max_pct);
 int calcul_blocs_type(float pct, float max_pct);
 float calcul_max_pct_type(list_age *l, int filtre_type, int filtre_genre, int total_c, int total_p, int total_pi);
-char *nom_type(int t);
-char *nom_genre(int s);
+char *nom_type_age(int t);
+char *nom_genre_age(int s);
 void affichage_genre(list_age *l, int filtre_type, int filtre_genre, long ignorees);
 void affichage_type(list_age *l, int filtre_type, int filtre_genre, long ignorees);
 void menu_age(list_age *l, long ignorees);
