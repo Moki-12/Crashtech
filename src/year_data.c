@@ -21,7 +21,7 @@ typedef struct {
 } year_data;
 
 //robustesse
-void viderBuffer() {
+static void viderBuffer() {
     int c = 0;
     while (c != '\n' && c != EOF) {
         c = getchar();
