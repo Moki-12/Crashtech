@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include <string.h>
 
-/* Couleurs */
+
 #define ROSE    "\033[0;35m"
 #define ROUGE   "\033[0;31m"
 #define BLEU    "\033[36m"
@@ -16,19 +16,18 @@
 #define VERT    "\033[32m"
 #define RESET   "\033[0m"
 
-/* Constantes */
+
 #define LARGEUR_BARRE 20
 #define LARGEUR_BARRE_TYPE 10
 #define AGE_MAX 120
 
-/* Structures */
 typedef struct chainon {
     int age;
     int tab[3][3];
     struct chainon *suivant;
 } age_data;
 
-typedef struct liste {
+typedef struct {
     age_data *tete;
 } list_age;
 
