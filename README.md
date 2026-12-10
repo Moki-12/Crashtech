@@ -46,7 +46,7 @@ cd Crashtech
 make
 
 # Exécutez le programme
-./crashTech <MODE> <fichier.csv>
+./crashtech <MODE> <fichier.csv>
 ```
 
 
