@@ -21,7 +21,7 @@ int c = collée_chaine (l->année, l->collision_id); // creer la clé en collant
   // si oui on vas juste modifier son purpose si il n'avait pas été renseigné
         if (existe_vehicule != NULL){
             if (existe_vehicule->purpose == 0 || existe_vehicule->purpose == -1){
-                existe_vehicule->purpose = purpose; 
+                existe_vehicule->purpose = l->purpose; 
             }
         }
           // si non on vas l'ajouter a la liste de vehicule
