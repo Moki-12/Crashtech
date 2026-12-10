@@ -5,7 +5,7 @@
 #define ROSE    "\033[0;35m"
 #define ROUGE   "\033[0;31m"
 #define BLEU    "\033[36m"
-#define JAUNE   "\033[F7FF3Cm"
+#define JAUNE   "\033[33m"
 #define BLANC   "\033[1;37m"
 #define GRIS    "\033[90m"
 #define VERT    "\033[32m"
@@ -101,7 +101,7 @@ void libere_liste(list_age *l) {
  
 // Lit le fichier et remplit la liste. Retourne le nombre de lignes inutilisables
 // (champ manquant, genre/type non renseigne, annee de naissance ou age aberrant).
-/*long lire_fichier(const char *nom_fichier, list_age *l) {
+long lire_fichier(const char *nom_fichier, list_age *l) {
     if (nom_fichier == NULL || l == NULL) {
         exit(2);
     }
@@ -143,7 +143,7 @@ void libere_liste(list_age *l) {
     }
     fclose(f);
     return ignorees;
-}*/
+}
  
 float calcul_pct(int valeur, int total) {
     if (total == 0) {
@@ -618,12 +618,13 @@ void menu_age(list_age *l, long ignorees) {
  
     printf("%s-------------------------------------------------%s\n", BLEU, RESET);
     printf("%s|                                               |%s\n", BLEU, RESET);
-    printf("%s|%s            %sBIENVENUE SUR CRASH TECH%s            %s|%s\n", BLEU, RESET, BLANC, RESET, BLEU, RESET);
+    printf("%s|%s            %sBIENVENUE SUR CRASH TECH%s          %s|%s\n", BLEU, RESET, BLANC, RESET, BLEU, RESET);
     printf("%s|                                               |%s\n", BLEU, RESET);
     printf("%s-------------------------------------------------%s\n", BLEU, RESET);
     printf("%sMode selectionne%s : AGE_DATA - statistiques par age\n", GRIS, RESET);
- 
-    do {
+
+
+    do {/*
         // Choix de la vue : par genre ou par type de personne
         do {
             printf("\n%sAffichage de la repartition%s\n", BLANC, RESET);
@@ -639,7 +640,7 @@ void menu_age(list_age *l, long ignorees) {
             if (vue < 1 || vue > 2) {
                 printf("Erreur : entrez 1 ou 2.\n");
             }
-        } while (vue < 1 || vue > 2);
+        } while (vue < 1 || vue > 2);*/
  
         // Filtre sur le genre
         do {
@@ -662,8 +663,8 @@ void menu_age(list_age *l, long ignorees) {
         // Filtre sur le type de personne
         do {
             printf("\n%sType de personne%s\n", BLANC, RESET);
-            printf("  %s0%s - Tous\n", JAUNE, RESET);
-            printf("  %s1%s - Conducteurs\n", JAUNE, RESET);
+            printf("  %s0%s - Tous\n", JAUNE ,RESET);
+            printf("  %s1%s - Conducteurs\n", JAUNE ,RESET);
             printf("  %s2%s - Passagers\n", JAUNE, RESET);
             printf("  %s3%s - Pietons\n", JAUNE, RESET);
             printf("%sVotre choix%s : ", VERT, RESET);
@@ -673,16 +674,17 @@ void menu_age(list_age *l, long ignorees) {
                 printf("Entree invalide : ");
             }
             viderBuffer();
-            if (filtre_type < 0 || filtre_type > 3) {
+            /*if (filcy_crash_tech_big_shuffled.csvtre_type < 0 || filtre_type > 3) {
                 printf("Erreur : entrez un chiffre entre 0 et 3.\n");
-            }
+            }*/
         } while (filtre_type < 0 || filtre_type > 3);
  
-        if (vue == 1) {
-            affichage_genre(l, filtre_type, filtre_genre, ignorees);
+        if (filtre_genre != 0) {
+      affichage_type(l, filtre_type, filtre_genre, ignorees);
+  
         }
         else {
-            affichage_type(l, filtre_type, filtre_genre, ignorees);
+            affichage_genre(l, filtre_type, filtre_genre, ignorees);
         }
  
         do {
@@ -701,8 +703,9 @@ void menu_age(list_age *l, long ignorees) {
         } while (choix != 1 && choix != 2);
     } while (choix == 1);
 }
+
  
-/*int main(int argc, char **argv) {
+int main(int argc, char **argv) {
     char *nom_fichier;
  
     if (argc == 2) {
@@ -723,9 +726,9 @@ void menu_age(list_age *l, long ignorees) {
     }
     Liste->tete = NULL;
     long ignorees = lire_fichier(nom_fichier, Liste);
-    menu(Liste, ignorees);
+    menu_age(Liste, ignorees);
     libere_liste(Liste);
     free(Liste);
     return 0;
-}*/
+}
  
