@@ -21,10 +21,10 @@
 #define LARGEUR_BARRE_TYPE 10
 #define AGE_MAX 120
 
-typedef struct chainon {
+typedef struct chainon_age {
     int age;
     int tab[3][3];
-    struct chainon *suivant;
+    struct chainon_age *suivant;
 } age_data;
 
 typedef struct {
