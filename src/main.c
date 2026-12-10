@@ -32,11 +32,7 @@ ligne_fichier *l = malloc(sizeof(ligne_fichier));
     printf ("Erreur dynamique");
     return 0;
   }
-  pArbre racine = malloc(sizeof(Noeud));
-  if (racine == NULL){
-    printf ("Erreur dynamique");
-    return 0;
-  }
+  pArbre racine = NULL;
 FILE *f = fopen (nom_fichier, "r");
   if ( f == NULL){
     printf("Erreur, le fichier n'existe pas");
