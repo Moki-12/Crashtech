@@ -24,8 +24,7 @@ typedef struct {
     int severite[4]; // chaque case represente une severite
 } year_data;
 
-/* Prototypes des fonctions */
-void viderBuffer(void);
+//void viderBuffer(void);
 void initTab(year_data *tab);
 int trouver_indice(year_data *tab, int année);
 
