@@ -55,7 +55,7 @@ pArbre doublerotationgauche(pArbre a);
 pArbre doublerotationdroit(pArbre a);
 pArbre equilibrage(pArbre a);
 pArbre ajouter_noeud(pArbre a, int c, int *h);
-pArbre verif_existe(pArbre *a, int c);
+pArbre verif_existe(pArbre &a, int c);
 
 int collée_chaine(int nb1, int nb2);
 int calculer_cle(int annee, int id);
