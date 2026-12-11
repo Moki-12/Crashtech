@@ -31,7 +31,7 @@ typedef struct {
     age_data *tete;
 } list_age;
 
-//void viderBuffer(void);
+
 age_data *creation(int a);
 void remplir_chainon(age_data *a, int g, int t);
 age_data *verif_exist(list_age *l, int age);
