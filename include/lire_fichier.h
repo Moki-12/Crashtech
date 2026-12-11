@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-/* Structure représentant les données d'une ligne du fichier CSV */
+// Structure représentant les données d'une ligne du fichier CSV 
 typedef struct {
     int année;
     int collision_id;
@@ -17,7 +17,7 @@ typedef struct {
     int purpose;
 } ligne_fichier;
 
-/* Prototype de la fonction de lecture */
+
 int lire_ligne_fichier(FILE *f, ligne_fichier *l);
 
 #endif /* LIRE_FICHIER_H */
