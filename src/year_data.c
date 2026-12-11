@@ -46,7 +46,7 @@ void affichage (year_data *tab, int annee){
     }
     printf("\n%sAnnée %d%s\n\n", ROUGE, annee, RESET);
     printf("%s▶%s %-25s %10d\n", CYAN, RESET, "Nombre d'accidents", tab[p].accidents);
-    printf("/n");
+    printf("\n");
     printf("%s●%s %-25s %10d\n", ROUGE, RESET, "Tues", tab[p].severite[1]);
     printf("%s●%s %-25s %10d\n", ORANGE, RESET, "Blesses graves", tab[p].severite[2]);
     printf("%s●%s %-25s %10d\n", JAUNE, RESET, "Blesses legers", tab[p].severite[3]);
