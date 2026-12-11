@@ -62,11 +62,11 @@ void menu_year (year_data *tab){
     int annee;
     int choix;
 
-    printf("%s─────────────────────────────────────────────────%s\n", BLEU, RESET);
+    printf("%s ─────────────────────────────────────────────────%s\n", BLEU, RESET);
     printf("%s|                                                |%s\n", BLEU, RESET);
-    printf("%s|            %sBIENVENUE SUR CRASH TECH%s            |%s\n", BLEU, BLANC, RESET, RESET);
+    printf("%s|%s            %sBIENVENUE SUR CRASH TECH%s            %s|%s\n", BLEU, RESET, BLANC, RESET, BLEU RESET);
     printf("%s|                                                |%s\n", BLEU, RESET);
-    printf("%s─────────────────────────────────────────────────%s\n", BLEU, RESET);
+    printf("%s ─────────────────────────────────────────────────%s\n", BLEU, RESET);
 
     printf("\n%sMode : %sYEAR_DATA%s - statistiques par année\n", GRIS, BLANC, RESET);
 
