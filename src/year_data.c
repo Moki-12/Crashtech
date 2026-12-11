@@ -52,7 +52,7 @@ void affichage (year_data *tab, int annee){
     printf("%s●%s %-25s %10d\n", VERT, RESET, "Indemnes", tab[p].severite[0]);
 
     int total = tab[p].severite[0] + tab[p].severite[1] + tab[p].severite[2] + tab[p].severite[3];
-    printf( "\nTOTAL DES VICTIMES : %-13s %d10 %s \n", ROUGE, total, RESET);
+    printf( "\nTOTAL DES VICTIMES : %-15s %10d %s \n", ROUGE, total, RESET);
 }
 
 void menu_year (year_data *tab){
@@ -64,7 +64,7 @@ void menu_year (year_data *tab){
 
     printf("%s ─────────────────────────────────────────────────%s\n", BLEU, RESET);
     printf("%s|                                                |%s\n", BLEU, RESET);
-    printf("%s|%s            %sBIENVENUE SUR CRASH TECH%s            %s|%s\n", BLEU, RESET, BLANC, RESET, BLEU RESET);
+    printf("%s|%s            %sBIENVENUE SUR CRASH TECH%s            %s|%s\n", BLEU, RESET, BLANC, RESET, BLEU ,RESET);
     printf("%s|                                                |%s\n", BLEU, RESET);
     printf("%s ─────────────────────────────────────────────────%s\n", BLEU, RESET);
 
