@@ -1,3 +1,6 @@
+#ifndef AGE_DATA_H
+#define COULEUR_H
+
 #define RESET   "\033[0m"
 #define BLEU    "\033[94m"
 #define ROSE    "\033[95m"
