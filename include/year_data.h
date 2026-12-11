@@ -20,4 +20,4 @@ int trouver_indice(year_data *tab, int année);
 void affichage(year_data *tab, int annee);
 void menu_year(year_data *tab);
 
-#endif /* YEAR_DATA_H */
+#endif
