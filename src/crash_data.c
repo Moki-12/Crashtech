@@ -427,11 +427,11 @@ void menu_crash(pArbre racine){
     int annee = 0;
     int id = 0;
 
-    printf("%s─────────────────────────────────────────────────%s\n", BLEU, RESET);
+    printf("%s ─────────────────────────────────────────────────%s\n", BLEU, RESET);
     printf("%s|                                                |%s\n", BLEU, RESET);
-    printf("%s|            %sBIENVENUE SUR CRASH TECH%s            |%s\n", BLEU, BLANC, RESET, RESET);
+    printf("%s|%s            %sBIENVENUE SUR CRASH TECH%s            %s|%s\n", BLEU, RESET, BLANC, RESET, BLEU, RESET);
     printf("%s|                                                |%s\n", BLEU, RESET);
-    printf("%s─────────────────────────────────────────────────%s\n", BLEU, RESET);
+    printf("%s ─────────────────────────────────────────────────%s\n", BLEU, RESET);
 
     printf("%sMode selectionne%s : CRASH_DATA - recherche d'accident\n", GRIS, RESET);
 
