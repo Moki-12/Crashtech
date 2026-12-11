@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-//#include "crash_data.h"
+#include "crash_data.h"
 
 
 #define RESET "\033[0m"
