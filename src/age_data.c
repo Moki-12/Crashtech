@@ -239,7 +239,7 @@ void affichage_genre(list_age *l, int filtre_type, int filtre_genre, long ignore
         // Colonne hommes 
         if (afficher_h) {
             printf("%s%6.2f%%%s  ", BLEU, pct_h, RESET);
-            int espaces_h = LARGEUR_BARRE - bloc_h - 1;
+            int espaces_h = LARGEUR_BARRE - bloc_h - 1;     //-1 pour aligner ..
             if (espaces_h < 0) {
                 espaces_h = 0;
             }
