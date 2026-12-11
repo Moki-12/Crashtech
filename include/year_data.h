@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "couleurs.h"
 
 
 #define RESET   "\033[0m"
