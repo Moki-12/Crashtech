@@ -57,12 +57,16 @@ make
 │   ├── lire_fichier.h
 │   ├── year_data.h
 │   ├── age_data.h
+│   ├── traiter_ligne.h
 │   └── crash_data.h
 ├── src/
 │   ├── main.c
 │   ├── lire_fichier.c
 │   ├── year_data.c
 │   ├── age_data.c
+│   ├── ligne_age.c
+│   ├── ligne_year.c
+│   ├── ligne_crash.c
 │   └── crash_data.c
 ├── Makefile
 ├── README.md
@@ -72,7 +76,7 @@ make
 ## Auteurs
 
 ```markdown
-- Raphaël Yoyotte
 - Marine Pace
 - Saghina Robert
+- Raphaël Yoyotte
 ```
