@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-#include "age_data"
+#include "age_data.h"
  
  
 static void viderBuffer() {    // robustesse
