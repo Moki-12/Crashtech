@@ -35,66 +35,6 @@ int trouver_indice (year_data *tab, int année){
     return -1;
 }
 
-//lit le fichier et rempli le tableau en fonction des informations
-/*void lire_fichier_année_accidents(FILE *f, year_data *tab, char *nom_fichier){
-
-    if (nom_fichier == NULL || tab == NULL){
-        exit(2);
-    }
-
-    f = fopen(nom_fichier, "r");
-
-    if (f == NULL){
-        perror("Erreur ouverture fichier");
-        exit(2);
-    }
-
-    char ligne[200];
-    int annee_fichier;
-    int accident_act;
-    int victime;
-
-    int annee_prec = -1;
-    int accident_prec = -1;
-
-    fgets(ligne, sizeof(ligne), f); // Ignore l'en-tête
-
-    while (fgets(ligne, sizeof(ligne), f) != NULL){
-
-        if (sscanf(ligne, "%d;%d;%*d;%*d;%*d;%d",
-                   &annee_fichier,
-                   &accident_act,
-                   &victime) != 3){
-            continue;
-        }
-
-        int i = trouver_indice(tab, annee_fichier);
-
-        if (i == -1){
-            continue;
-        }
-        if (accident_act > tab[i].accidents){
-        tab[i].accidents = accident_act;
-        }
-        // Comptage des accidents
-        if (annee_fichier != annee_prec ||
-            accident_act != accident_prec){
-
-            annee_prec = annee_fichier;
-            accident_prec = accident_act;
-        }
-
-        // Comptage des victimes par sévérité
-        if (victime >= 1 && victime <= 4){
-            tab[i].severite[victime - 1]++;
-        }
-    }
-
-    fclose(f);
-}*/
-
-
-
 void affichage (year_data *tab, int annee){
     if (tab == NULL){
         exit(4);
@@ -160,7 +100,7 @@ void menu_year (year_data *tab){
             if (scanf("%d", &choix) != 1){
                 printf("%s", RESET);
                 viderBuffer();
-                choix = -1;
+                choix = -1; // -1 pour quitter car 0 déjà utilisé
                 printf("Erreur : entrez 1 ou 0.\n");
             }
             else{
@@ -175,14 +115,3 @@ void menu_year (year_data *tab){
 
     }while(choix == 1);
 }
-
-
-
-/*int main (int arc, char **argv){
-    year_data tab[20];
-    FILE *f = fopen(argv[1], "r");
-initTab(tab);
-lire_fichier_année_accidents (f, tab, argv[1]);
-menu(tab);
-    return 0;
-}*/
