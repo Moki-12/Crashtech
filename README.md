@@ -24,7 +24,7 @@ Pour chaque année de 2005 à 2024, le programme donne le nombre d'accidents et 
 
 ### `AGE_DATA` : statistiques par âge (liste chaînée)
 
-Pour chaque âge, le programme affiche une pyramide des âges par genre ou par type en pourcentages. L'utilisateur choisit : un ou tous les genres et un ou tous les types d'usager sur la route au moment de l'accident.
+Pour chaque âge, le programme affiche une pyramide des âges par genre ou par type en pourcentages. L'utilisateur choisit : un ou tous les genres et un ou tous les types d'usager de la route au moment de l'accident.
 
 ### `CRASH_DATA` : recherche d'un accident (AVL)
 
@@ -57,6 +57,7 @@ make
 │   ├── lire_fichier.h
 │   ├── year_data.h
 │   ├── age_data.h
+│   ├── couleurs.h
 │   ├── traiter_ligne.h
 │   └── crash_data.h
 ├── src/
