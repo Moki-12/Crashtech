@@ -4,14 +4,16 @@
 #include "age_data.h"
  
  
-static void viderBuffer() {    // robustesse
+// Robustesse
+static void viderBuffer() {    
     int c = 0;
     while (c != '\n' && c != EOF) {
         c = getchar();
     }
 }
  
-age_data *creation(int a) {              // Cree un maillon correspondant a un nouvel age.
+// Créer un maillon correspondant à un nouvel age.
+age_data *creation(int a) {              
     age_data *nv = malloc(sizeof(age_data));
  
     if (nv == NULL) {
@@ -33,14 +35,15 @@ void remplir_chainon(age_data *a, int g, int t) {
     if (a == NULL) {
         return;
     }
-    int indice_g = g - 1;     // Les valeurs du fichier commencent a 1, les indices a 0.
+    int indice_g = g - 1;     // Les valeurs du fichier commencent à 1, les indices à 0.
     int indice_t = t - 1;
     if (indice_g >= 0 && indice_g < 3 && indice_t >= 0 && indice_t < 3) {
         a->tab[indice_t][indice_g]++;
     }
 }
  
-age_data *verif_exist(list_age *l, int age) {  // Recherche un age et cree son maillon s'il n'existe pas.
+// Recherche un âge et crée son maillon s'il n'existe pas.
+age_data *verif_exist(list_age *l, int age) {  
     if (l == NULL) {
         exit(3);
     }
@@ -54,7 +57,7 @@ age_data *verif_exist(list_age *l, int age) {  // Recherche un age et cree son m
     if (p != NULL && p->age == age) {
         return p;
     }
-    age_data *nv = creation(age);  // Insertion a la bonne place : la liste reste triee par age croissant.
+    age_data *nv = creation(age);  // Insertion à la bonne place : la liste reste triée par âge croissant
     nv->suivant = p;
     if (prece == NULL) {
         l->tete = nv;
@@ -78,9 +81,8 @@ void libere_liste(list_age *l) {
     l->tete = NULL;
 }
  
-// Lit le fichier et remplit la liste. Retourne le nombre de lignes inutilisables
-// (champ manquant, genre/type non renseigne, annee de naissance ou age aberrant).
-long lire_fichier(const char *nom_fichier, list_age *l) {
+
+/*long lire_fichier(const char *nom_fichier, list_age *l) {
     if (nom_fichier == NULL || l == NULL) {
         exit(2);
     }
@@ -122,7 +124,7 @@ long lire_fichier(const char *nom_fichier, list_age *l) {
     }
     fclose(f);
     return ignorees;
-}
+}*/
  
 float calcul_pct(int valeur, int total) {
     if (total == 0) {
