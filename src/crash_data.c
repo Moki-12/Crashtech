@@ -3,43 +3,6 @@
 #include <string.h>
 #include "crash_data.h"
 
-
-#define RESET "\033[0m"
-#define BLEU "\033[94m"
-#define ROSE "\033[95m"
-#define GRIS "\033[90m"
-#define BLANC "\033[97m"
-#define JAUNE "\033[93m"
-#define VERT "\033[92m"
-#define ROUGE "\033[91m"
-#define ORANGE "\033[38;5;208m"
-#define CYAN "\033[96m"
-
-typedef struct liste2 {     
-    int type;
-    int genre;
-    int age;
-    int gravite;
-    struct liste2 *suivant;
-} Liste_victimes;
-
-typedef struct liste {
-    int vehicule_id;
-    int purpose;
-    struct liste *suivant;
-    Liste_victimes *l_vi;
-} Liste_vehicules;
-
-typedef struct chainon {
-    int clé;
-    struct chainon *gauche;
-    struct chainon *droit;
-    Liste_vehicules *l_ve;
-    int equilibre; 
-} Noeud;
-
-typedef Noeud *pArbre;
-
 int max_val(int a, int b) {
     if (a > b){
         return a;
