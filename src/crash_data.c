@@ -3,21 +3,7 @@
 #include <string.h>
 #include "crash_data.h"
 
-int max_val(int a, int b) {
-    if (a > b){
-        return a;
-    }
-    return b;
-}
-
-int min_val(int a, int b) { 
-    if (a<b){
-        return a;
-    }
-    return b;
- }
-
-pArbre creerNoeud (int c){
+pArbre creerNoeud (int c){                      
     pArbre nouveau = malloc(sizeof(Noeud));
     if (nouveau == NULL){
         return NULL;
@@ -54,6 +40,21 @@ Liste_vehicules *creationl_ve (int p, int v_id){
     nouveau->l_vi = NULL;
     return nouveau;
 }
+
+int max_val(int a, int b) {
+    if (a > b){
+        return a;
+    }
+    return b;
+}
+
+int min_val(int a, int b) { 
+    if (a<b){
+        return a;
+    }
+    return b;
+ }
+
 
 pArbre rotationgauche (pArbre a){
     if (a == NULL){
@@ -169,12 +170,12 @@ pArbre verif_existe (pArbre a, int c){
 
 int collée_chaine (int nb1, int nb2){
     char collée[30];
-    sprintf (collée, "%d%d", nb1, nb2);
-    int result = atoi(collée);
+    sprintf (collée, "%d%d", nb1, nb2);   // pour récupérer les caractères
+    int result = atoi(collée);    // pour transformer une chaîne de caractère en int
     return result;
 }
 
-// Alias pour correspondre au menu
+// pour coller l'année à l'ID
 int calculer_cle(int annee, int id) {
     return collée_chaine(annee, id);
 }
@@ -193,7 +194,7 @@ Liste_vehicules *verif_vehicules (pArbre a, int v_id){
     return NULL;
 }
 
-Liste_vehicules *ajouter_vehicule(pArbre *accident, int purpose, int v_id){
+Liste_vehicules *ajouter_vehicule(pArbre *accident, int purpose, int v_id){      // ajoute un véhicule dans le noeud concerné 
     if (accident == NULL || *accident == NULL){
         return NULL;
     }
@@ -212,7 +213,7 @@ Liste_vehicules *ajouter_vehicule(pArbre *accident, int purpose, int v_id){
     return nv_vehicule;
 }
 
-Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre, int age, int gravite){
+Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre, int age, int gravite){   //ajoute une victime dans le chainon du véhicule concerné
     if (vehicule == NULL || *vehicule == NULL){
         return NULL;
     }
@@ -220,7 +221,7 @@ Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre,
     if (nv_victime == NULL){
         return NULL;
     }
-// si il n'y avait pas de victimes associer à la voiture la tête de cette liste vas pointer sur cette nouvelle victime
+// si il n'y avait pas de victimes associées à la voiture, la tête de cette liste vas pointer sur cette nouvelle victime
     if ((*vehicule)->l_vi == NULL){
         (*vehicule)->l_vi = nv_victime;
     }
@@ -232,50 +233,7 @@ Liste_victimes *ajouter_victime(Liste_vehicules **vehicule, int type, int genre,
     return nv_victime;
 }
 
-
-/*void lire_fichier (FILE *f, pArbre *a, char *nom_fichier){
-    if (f == NULL || nom_fichier == NULL){
-        exit (1);
-    }
-    char ligne[200];
-    int year;
-    int collision_id;
-    int c;
-    int purpose;
-    int v_id;
-    int type;
-    int age;
-    int naissance;
-    int gravite;
-    int genre;
-    
-    // Lecture de l'en-tête
-    if (fgets(ligne, 199, f) == NULL) {
-        return;
-    }
-    
-    while (fscanf (f, "%d;%d;%d;%*d;%d;%d;%d;%d;%d", &year, &collision_id, &v_id, &type, &gravite, &genre, &naissance, &purpose) == 8){
-        age = year - naissance;
-        c = collée_chaine(year, collision_id);
-        pArbre existe_noeud = verif_existe(*a, c);
-        if (existe_noeud == NULL){
-            int h = 0;
-            *a = ajouter_noeud(*a, c, &h);
-            existe_noeud = verif_existe(*a, c);   
-        }
-        Liste_vehicules *existe_vehicule = verif_vehicules(existe_noeud, v_id);
-        if (existe_vehicule != NULL){
-            if (existe_vehicule->purpose == 0 || existe_vehicule->purpose == -1){
-                existe_vehicule->purpose = purpose;
-            }
-        }
-        else {
-            existe_vehicule = ajouter_vehicule(&existe_noeud, purpose, v_id);
-        }
-        ajouter_victime(&existe_vehicule, type, genre, age, gravite);
-    }
-}*/
-
+//robustesse
 static void vider_buffer() {
     int c = 0;
     while (c != '\n' && c != EOF) {
@@ -339,7 +297,7 @@ void afficher_accident(pArbre a, int annee, int id) {
     int nb_indemnes = 0;
     Liste_vehicules *v_courant = a->l_ve;
 
-    // Calcul du nombre de vehicules, de victimes et des differentes gravites
+    // Calcul du nombre de vehicules, de victimes et des différentes gravités
     while (v_courant != NULL) {
         nb_vehicules++;
         Liste_victimes *vi_courant = v_courant->l_vi;
@@ -361,13 +319,12 @@ void afficher_accident(pArbre a, int annee, int id) {
         }
         v_courant = v_courant->suivant;
     }
-
-    // En-tete de l'accident (sans encadre, aligne a gauche comme le reste)
+ 
     printf("\n");
     printf("\n");
     printf("%sACCIDENT %d . %08d%s\n\n", ROUGE, annee, id, RESET);
 
-    // Affichage des vehicules et de leurs victimes
+    // affichage des vehicules et de leurs victimes
     v_courant = a->l_ve;
 
     while (v_courant != NULL) {
@@ -515,31 +472,3 @@ void liberer_arbre(pArbre a) {
     free(a);
 }
 
-/*int main(int argc, char *argv[]){
-    // Si on veut passer le fichier en argument unique ou utiliser un nom par défaut
-    char *nom_fichier = "data.csv";
-    if (argc >= 2) {
-        nom_fichier = argv[1];
-    }
-
-    FILE *f = fopen(nom_fichier, "r");
-    if (f == NULL) {
-        printf("Erreur : impossible d'ouvrir le fichier %s\n", nom_fichier);
-        printf("Utilisation : %s [fichier_donnees.csv]\n", argv[0]);
-        return 1;
-    }
-
-    pArbre racine = NULL;
-
-    printf("Chargement des donnees dans l'AVL depuis %s...\n", nom_fichier);
-    lire_fichier(f, &racine, nom_fichier);
-    fclose(f);
-
-    // Lancement direct du menu de recherche (sans notion de mode)
-    menu(racine);
-
-    // Libération de l'AVL avant la fin du programme
-    liberer_arbre(racine);
-    return 0;
-}
-*/
