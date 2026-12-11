@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include "couleur.h"
 
 
 #define ROSE    "\033[0;35m"
