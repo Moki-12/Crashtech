@@ -3,28 +3,6 @@
 #include <string.h>
 #include "age_data"
  
-#define ROSE    "\033[0;35m"
-#define ROUGE   "\033[0;31m"
-#define BLEU    "\033[36m"
-#define JAUNE   "\033[33m"
-#define BLANC   "\033[1;37m"
-#define GRIS    "\033[90m"
-#define VERT    "\033[32m"
-#define RESET   "\033[0m"
- 
-#define LARGEUR_BARRE 20     // Largeur maximale d'une barre (en nombre de '#')
-#define LARGEUR_BARRE_TYPE 10
-#define AGE_MAX 120          // Au-dela, l'age est considere comme une donnee aberrante
- 
-typedef struct chainon {
-    int age;
-    int tab[3][3]; // Pour chaque age : effectifs selon le type (ligne) et le genre (colonne).
-    struct chainon *suivant;
-} age_data;
- 
-typedef struct liste {
-    age_data *tete;
-} list_age;
  
 static void viderBuffer() {    // robustesse
     int c = 0;
