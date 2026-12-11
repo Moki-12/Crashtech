@@ -7,16 +7,6 @@
 #include "couleurs.h"
 
 
-/*#define ROSE    "\033[0;35m"
-#define ROUGE   "\033[0;31m"
-#define BLEU    "\033[36m"
-#define JAUNE   "\033[33m"
-#define BLANC   "\033[1;37m"
-#define GRIS    "\033[90m"
-#define VERT    "\033[32m"
-#define RESET   "\033[0m"*/
-
-
 #define LARGEUR_BARRE 20
 #define LARGEUR_BARRE_TYPE 10
 #define AGE_MAX 120
