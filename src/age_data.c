@@ -81,51 +81,6 @@ void libere_liste(list_age *l) {
     l->tete = NULL;
 }
  
-
-/*long lire_fichier(const char *nom_fichier, list_age *l) {
-    if (nom_fichier == NULL || l == NULL) {
-        exit(2);
-    }
- 
-    FILE *f = fopen(nom_fichier, "r");
-    if (f == NULL) {
-        perror("Erreur ouverture fichier");
-        exit(2);
-    }
- 
-    char ligne[256];
-    long ignorees = 0;
- 
-    if (fgets(ligne, sizeof(ligne), f) == NULL) {   // Ligne d'en-tete
-        fprintf(stderr, "Erreur : fichier vide\n");
-        exit(2);
-    }
- 
-    int annee, naissance, genre, type;
- 
-    while (fgets(ligne, sizeof(ligne), f) != NULL) {
-        // %*[^;] saute un champ quel que soit son contenu (collision_id, vehicle_id alphanumerique, ...)
-        if (sscanf(ligne, "%d;%*[^;];%*[^;];%*[^;];%d;%*[^;];%d;%d",
-                   &annee, &type, &genre, &naissance) == 4) {
-            int age = annee - naissance;
- 
-            if (naissance > 0 && age >= 0 && age <= AGE_MAX
-                && type >= 1 && type <= 3 && genre >= 1 && genre <= 3) {
-                age_data *a_d = verif_exist(l, age);
-                remplir_chainon(a_d, genre, type);
-            }
-            else {
-                ignorees++;
-            }
-        }
-        else {
-            ignorees++;
-        }
-    }
-    fclose(f);
-    return ignorees;
-}*/
- 
 float calcul_pct(int valeur, int total) {
     if (total == 0) {
         return 0.0f;
@@ -148,8 +103,7 @@ int calcul_total_filtre(age_data *a, int filtre_type, int filtre_genre) {
     return total;
 }
  
-// Plus grand pourcentage affiche. Chaque genre est exprime par rapport a SON propre total
-// (comme dans l'affichage), et seuls les genres affiches sont pris en compte.
+// Calcule le plus grand pourcentage pour l'affichage des #
 float calcul_max_pct(list_age *l, int filtre_type, int filtre_genre, int total_h, int total_f) {
     if (l == NULL) {
         return 0.0f;
@@ -211,7 +165,7 @@ void affichage_genre(list_age *l, int filtre_type, int filtre_genre, long ignore
     int total_s = 0;
     age_data *courant = l->tete;
 
-    // Totaux sur l'ensemble des ages (avec le filtre de type)
+    // Totaux sur l'ensemble des âges (avec le filtre de type)
     while (courant != NULL) {
         total_h += calcul_total_filtre(courant, filtre_type, 1);
         total_f += calcul_total_filtre(courant, filtre_type, 2);
@@ -229,7 +183,7 @@ void affichage_genre(list_age *l, int filtre_type, int filtre_genre, long ignore
         afficher_f = 1;
     }
 
-    float max_pct = calcul_max_pct(l, filtre_type, filtre_genre, total_h, total_f);
+    float max_pct = calcul_max_pct(l, filtre_type, filtre_genre, total_h, total_f); // 
     float pas_pct = 0.0f;
     if (max_pct > 0.0f) {
         pas_pct = max_pct / LARGEUR_BARRE; // pourcentage represente par un '#'
