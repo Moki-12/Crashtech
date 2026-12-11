@@ -11,3 +11,5 @@
 #define ROUGE   "\033[91m"
 #define ORANGE  "\033[38;5;208m"
 #define CYAN    "\033[96m"
+
+#endif
