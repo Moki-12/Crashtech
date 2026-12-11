@@ -29,5 +29,5 @@ int c = collée_chaine (l->année, l->collision_id); // creer la clé en collant
             existe_vehicule = ajouter_vehicule(&existe_noeud, l->purpose, l->vehicule_id);
         }
   // rajouter les victimes dans le vehicule concerner
-        existe_vehicule = ajouter_victime(&existe_vehicule, l->user_type, l->genre, age, l->severity);
+        existe_vehicule->l_vi = ajouter_victime(&existe_vehicule, l->user_type, l->genre, age, l->severity);
 }
