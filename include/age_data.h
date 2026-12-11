@@ -13,7 +13,7 @@
 
 typedef struct chainon_age {
     int age;
-    int tab[3][3];
+    int tab[3][3]; // la premiere case represent le genre et la deuxieme case represente le filtre
     struct chainon_age *suivant;
 } age_data;
 
