@@ -558,23 +558,7 @@ void menu_age(list_age *l, long ignorees) {
     printf("%sMode selectionne%s : AGE_DATA - statistiques par age\n", GRIS, RESET);
 
 
-    do {/*
-        // Choix de la vue : par genre ou par type de personne
-        do {
-            printf("\n%sAffichage de la repartition%s\n", BLANC, RESET);
-            printf("  %s1%s - Par genre (hommes / femmes)\n", JAUNE, RESET);
-            printf("  %s2%s - Par type de personne (conducteurs / passagers / pietons)\n", JAUNE, RESET);
-            printf("%sVotre choix%s : ", VERT, RESET);
- 
-            while (scanf("%d", &vue) != 1) {
-                viderBuffer();
-                printf("Entree invalide : ");
-            }
-            viderBuffer();
-            if (vue < 1 || vue > 2) {
-                printf("Erreur : entrez 1 ou 2.\n");
-            }
-        } while (vue < 1 || vue > 2);*/
+    do {
  
         // Filtre sur le genre
         do {
@@ -608,9 +592,7 @@ void menu_age(list_age *l, long ignorees) {
                 printf("Entree invalide : ");
             }
             viderBuffer();
-            /*if (filcy_crash_tech_big_shuffled.csvtre_type < 0 || filtre_type > 3) {
-                printf("Erreur : entrez un chiffre entre 0 et 3.\n");
-            }*/
+           
         } while (filtre_type < 0 || filtre_type > 3);
  
         if (filtre_genre != 0) {
@@ -638,31 +620,4 @@ void menu_age(list_age *l, long ignorees) {
     } while (choix == 1);
 }
 
- 
-/*int main(int argc, char **argv) {
-    char *nom_fichier;
- 
-    if (argc == 2) {
-        nom_fichier = argv[1];
-    }
-    else if (argc == 3 && strcmp(argv[1], "AGE_DATA") == 0) {
-        nom_fichier = argv[2];
-    }
-    else {
-        fprintf(stderr, "Usage : %s AGE_DATA <fichier.csv>\n", argv[0]);
-        return 1;
-    }
- 
-    list_age *Liste = malloc(sizeof(list_age));
-    if (Liste == NULL) {
-        perror("Erreur allocation liste");
-        return 1;
-    }
-    Liste->tete = NULL;
-    long ignorees = lire_fichier(nom_fichier, Liste);
-    menu_age(Liste, ignorees);
-    libere_liste(Liste);
-    free(Liste);
-    return 0;
-}*/
  
